@@ -1,4 +1,3 @@
-
 <style type="text/css">
   .ghContributors {
     display: flex;
@@ -25,34 +24,28 @@
 
 <div class="ghContributors">
   {{ $url := .Get 0 }}
-
-  {{ with try (resources.GetRemote $url) }}
+  {{ with resources.GetRemote $url }}
     {{ with .Err }}
-      {{ warnf "Cannot fetch GitHub contributors: %s" . }}
       <p>Unable to load contributors.</p>
-    {{ else with .Value }}
-      {{ $contributors := .Content | transform.Unmarshal }}
-
-      {{ range $contributors }}
-        <div>
-          <img
-            src="{{ .avatar_url }}"
-            class="inline"
-            width="32"
-            height="32"
-            style="height: 32px; margin-bottom: 0.25em; vertical-align: middle;"
-            alt="{{ .login }}"
-          />
-          <label>
-            <a href="{{ .html_url }}">@{{ .login }}</a>
-          </label>
-          <span class="contributions">
-            {{ .contributions }} commits
-          </span>
-        </div>
-      {{ end }}
     {{ else }}
-      <p>No contributor data available.</p>
+      {{ range .Content | transform.Unmarshal }}
+      <div>
+        <img
+          src="{{ .avatar_url }}"
+          class="inline"
+          width="32"
+          height="32"
+          style="height: 32px; margin-bottom: 0.25em; vertical-align: middle;"
+          alt="{{ .login }}"
+        />
+        <label>
+          <a href="{{ .html_url }}">@{{ .login }}</a>
+        </label>
+        <span class="contributions">
+          {{ .contributions }} commits
+        </span>
+      </div>
+      {{ end }}
     {{ end }}
   {{ else }}
     <p>No contributor data available.</p>
