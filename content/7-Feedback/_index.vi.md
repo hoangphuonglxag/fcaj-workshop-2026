@@ -1,15 +1,12 @@
 ---
 title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
+date: 2026-11-20
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
+Trang này ghi nhận các đóng góp ý kiến và phản hồi cá nhân về trải nghiệm trong suốt quá trình tham gia chương trình thực tập First Cloud AI Journey (FCAJ).
 
 ### Đánh giá chung
 
@@ -31,14 +28,28 @@ Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, l�
 **6. Chính sách / phúc lợi cho thực tập sinh**  
 Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
 
+---
 
 ### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
 
+* **Điều bạn hài lòng nhất trong thời gian thực tập?**  
+  Cơ hội được tiếp cận và trực tiếp triển khai các dịch vụ Cloud AWS thực chiến (DynamoDB, SQS FIFO, Lambda, Athena Iceberg v2) trong bài toán phân tích giao vận thực tế, cùng sự hướng dẫn tận tâm và cởi mở từ các anh chị Mentor.
+
+* **Điều bạn nghĩ công ty cần cải thiện cho các thực tập sinh sau?**  
+  Có thể tăng cường thêm các buổi sinh hoạt chung, giao lưu chuyên đề giữa các nhóm thực tập sinh để mở rộng kết nối và học hỏi chéo các kỹ năng khác nhau.
+
+* **Nếu giới thiệu cho bạn bè, bạn có khuyên họ thực tập ở đây không? Vì sao?**  
+  Chắc chắn có. Chương trình FCAJ đem lại môi trường cọ xát thực tế hiếm có, lộ trình đào tạo bài bản và tạo điều kiện tối đa để sinh viên phát triển tư duy kỹ sư.
+
+---
 
 ### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+
+* **Đề xuất cải thiện trải nghiệm thực tập:**  
+  Tổ chức thêm các phiên trao đổi chuyên sâu (deep-dive sessions) về tối ưu hóa chi phí và kiến trúc hệ thống thực tế trên AWS.
+
+* **Mong muốn tiếp tục chương trình:**  
+  Rất mong muốn tiếp tục gắn bó, đồng hành và tham gia đóng góp cho các hoạt động cộng đồng công nghệ của FCAJ trong tương lai.
+
+* **Góp ý khác:**  
+  Xin gửi lời cảm ơn chân thành đến toàn thể ban tổ chức FCAJ, các anh chị Mentor và Admin đã luôn nhiệt tình hỗ trợ em trong suốt 12 tuần thực tập vừa qua.

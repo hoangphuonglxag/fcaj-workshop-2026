@@ -1,3 +1,4 @@
+
 <style type="text/css">
   .ghContributors {
     display: flex;
@@ -8,33 +9,52 @@
   .ghContributors > div {
     width: 50%;
     display: inline-flex;
+    align-items: center;
     margin-bottom: 5px;
   }
+
   .ghContributors > div label {
     padding-left: 4px;
   }
+
   .ghContributors > div span {
     font-size: x-small;
     padding-left: 4px;
   }
 </style>
+
 <div class="ghContributors">
-  {{ $url := .Get 0 }} {{ range getJSON $url }}
-  <div>
-    <img
-      src="{{.avatar_url}}"
-      class="inline"
-      width="32"
-      height="32"
-      style="
-        height: 32px;
-        height: 32px;
-        margin-bottom: 0.25em;
-        vertical-align: middle;
-      "
-    />
-    <label><a href="{{.html_url}}">@{{.login}}</a></label>
-    <span class="contributions">{{.contributions}} commits</span>
-  </div>
+  {{ $url := .Get 0 }}
+
+  {{ with try (resources.GetRemote $url) }}
+    {{ with .Err }}
+      {{ warnf "Cannot fetch GitHub contributors: %s" . }}
+      <p>Unable to load contributors.</p>
+    {{ else with .Value }}
+      {{ $contributors := .Content | transform.Unmarshal }}
+
+      {{ range $contributors }}
+        <div>
+          <img
+            src="{{ .avatar_url }}"
+            class="inline"
+            width="32"
+            height="32"
+            style="height: 32px; margin-bottom: 0.25em; vertical-align: middle;"
+            alt="{{ .login }}"
+          />
+          <label>
+            <a href="{{ .html_url }}">@{{ .login }}</a>
+          </label>
+          <span class="contributions">
+            {{ .contributions }} commits
+          </span>
+        </div>
+      {{ end }}
+    {{ else }}
+      <p>No contributor data available.</p>
+    {{ end }}
+  {{ else }}
+    <p>No contributor data available.</p>
   {{ end }}
 </div>

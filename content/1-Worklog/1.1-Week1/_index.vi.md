@@ -8,7 +8,7 @@ pre: "1.1 "
 
 ### Mục tiêu tuần 1:
 
-* Nắm vững các khái niệm nền tảng về **Điện toán đám mây (Cloud Computing)** và **Hạ tầng toàn cầu AWS (Global Infrastructure)**.
+* Nắm vững các khái niệm nền tảng về **Điện toán đám mây ** và **Hạ tầng toàn cầu AWS**.
 * Hiểu cơ chế bảo mật và phân quyền với **AWS IAM (Identity & Access Management)** — nền móng để cấp quyền cho các dịch vụ Data sau này.
 * Tìm hiểu kiến trúc máy chủ ảo **Amazon EC2** và ổ cứng lưu trữ khối **Amazon EBS**.
 * Thiết lập môi trường tự học và giả lập dịch vụ AWS trên máy cá nhân (LocalStack, Docker, AWS CLI) mà không cần thẻ tín dụng / tài khoản AWS trả phí.

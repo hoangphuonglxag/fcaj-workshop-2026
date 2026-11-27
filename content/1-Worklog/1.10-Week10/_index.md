@@ -1,57 +1,35 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-11
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Implement the **Member 2** core module within the team Workshop: Author the `transformer.py` cleaning logic and the two-level condition expression in `ddb_writer.py`.
+* Execute the zero-dependency automated test suite via `run_tests.py`, achieving a 100% pass rate (64/64 tests).
+* Run the interactive visual demonstration `demo_member2_pipeline.py` confirming terminal state immunity and delivery retry loop support on DynamoDB.
+* Study and evaluate **AWS Lake Formation**: Centralized data governance, fine-grained access control (Table-level, Column-level, and Row-level data filtering).
+* Standardize the metadata output schema for handoff to Member 3's Bronze Parquet Lakehouse layer.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+---
 
+### Tasks Completed This Week:
 
-### Week 10 Achievements:
+| Day | Focus Area | Task Scope & Execution Plan | Key Deliverable |
+| :---: | :--- | :--- | :--- |
+| **Fri** | **DynamoDB Data Modeling & Transformer** | • Defined DynamoDB Orders table schema: Primary key `pk=ORDER#{code}`, `sk={created_date}`, terminal flag `is_terminal`, and attempt counter `delivery_attempt`.<br>• Implemented `src/lambda/processor/transformer.py`: Classified 7 terminal states, cast numerics to `Decimal` for `boto3` serialization. | • Completed `transformer.py` codebase. |
+| **Sat** | **Two-Level State Machine (ddb_writer.py)** | • Implemented two-level DynamoDB `ConditionExpression`: Protecting terminal orders (`is_terminal = true`) and evaluating `delivery_attempt` / `phase_rank`.<br>• Clean routing: Duplicate or stale events return `DUPLICATE` (no-op), avoiding unnecessary SQS DLQ alarms. | • Completed `ddb_writer.py` implementation. |
+| **Mon** | **Automated Unit Testing & Visual Demo** | • Executed automated test runner: `python run_tests.py -v`, passing all 64 test cases (**64/64 PASSED**).<br>• Executed interactive demo `scripts/demo_member2_pipeline.py`: Validated 5-step order lifecycle, confirming late-arriving stale messages are safely blocked. | • 100% green test report and detailed execution logs. |
+| **Tue** | **Centralized Data Governance (Lake Formation)** | • **Lake Formation Architecture:** Centralized governance abstraction atop S3 and Glue Catalog providing SQL-style database permissions.<br>• **Fine-grained Controls:** Column-level security (masking PII fields) and row-level filtering (restricting data access by branch). | • [AWS Lake Formation Guide](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html)<br>• Data access policy matrix design. |
+| **Wed** | **Bronze Lakehouse Contract Handoff** | • Coordinated with Member 3 to finalize the Bronze Parquet record schema.<br>• Exported sample Parquet records containing `event_id`, `order_code`, `status`, `event_time`, `raw_uri` partitioned by `day(ingest_time)`. | • Validated Parquet schema adhering to cross-module contracts. |
+| **Thu** | **CDK ProcessingStack Packaging & Review** | • Verified AWS CDK constructs: Configured `ProcessingStack` encompassing Lambda Processor, IAM execution role, SQS FIFO event source mapping, and DynamoDB table.<br>• Team sprint review of Week 10 milestones. | • Deployable CDK stack ready. |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+---
 
-* Successfully created and configured an AWS Free Tier account.
+### Key Competencies Achieved:
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. **High-Quality Serving Implementation:** Solved out-of-order webhook concurrency using DynamoDB Conditional Writes, maintaining sub-15ms lookup response times.
+2. **Enterprise Data Governance:** Mastered centralized policy definitions via AWS Lake Formation to safeguard sensitive enterprise records.

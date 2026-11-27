@@ -1,58 +1,35 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-13
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tìm hiểu sơ bộ về kiến trúc xử lý dữ liệu thời gian thực (**Streaming Data Ingestion**) với hệ sinh thái **Amazon Kinesis**.
+* Phân biệt giữa **Kinesis Data Streams (KDS)** (hàng đợi luồng tùy biến độ trễ thấp) và **Kinesis Data Firehose (KDF)** (nạp dữ liệu Serverless thẳng vào S3/Redshift).
+* Họp bàn cùng nhóm làm dự án Workshop: Thống nhất **Proposal GHN Logistics Analytics Platform**, tiếp nhận kiến trúc và nhận bàn giao vai trò **Member 2 (Real-time Serving & State Machine Engineer)**.
+* Tham gia sự kiện công nghệ **AWS AI Community Day**: Mở rộng kết nối (Networking) với các bạn sinh viên trường HUFLIT và giao lưu trong cộng đồng AWS Cloud.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+---
 
+### Các công việc triển khai trong tuần:
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Chủ đề trọng tâm | Chi tiết nội dung công việc & Kế hoạch thực hiện | Sản phẩm / Kết quả đạt được |
+| :---: | :--- | :--- | :--- |
+| **Thứ 6** | **Họp nhóm & Chốt Proposal Workshop** | • Họp toàn nhóm: Thống nhất đề tài **GHN Logistics Analytics Platform** (Xử lý luồng đơn hàng từ GHN Webhook sang DynamoDB và S3 Iceberg Lakehouse).<br>• Phân tích trách nhiệm 5 domain độc lập: Nhận bàn giao vai trò **Member 2 (Serving & State Machine)** từ Techlead.<br>• Nghiên cứu tài liệu kiến trúc v5.0 và các file hợp đồng giao tiếp (Contracts). | • Biên bản phân công nhóm và tài liệu `docs/TEAM_TIMELINE.md`. |
+| **Thứ 7** | **Tìm hiểu sơ lược về Amazon Kinesis** | • **Khái niệm Streaming Data:** Dữ liệu sinh ra liên tục theo thời gian thực (IoT, Clickstream, Logs, đơn hàng).<br>• **Kinesis Data Streams (KDS):** Kiến trúc Shards (1 Shard = 1 MB/s write; 2 MB/s read), chế độ On-demand vs Provisioned.<br>• **Kinesis Data Firehose (KDF):** Dịch vụ nạp dữ liệu Serverless, tự động chuyển đổi định dạng JSON sang Parquet và đẩy vào S3 Data Lake. | • [Amazon Kinesis Documentation](https://docs.aws.amazon.com/kinesis/)<br>• Ghi chép so sánh KDS vs KDF |
+| **Thứ 2** | **Bắt tay làm module Member 2: Data Model** | • Định nghĩa cấu trúc Item trong bảng `Orders` trên DynamoDB: Khóa chính `pk=ORDER#{code}`, `sk={created_date}`, cờ trạng thái kết thúc `is_terminal`, và lượt giao hàng `delivery_attempt`.<br>• Cài đặt module `src/lambda/processor/transformer.py`: Phân loại 7 trạng thái kết thúc (Terminal states), chuyển đổi số thực sang `Decimal` tương thích `boto3`. | • Mã nguồn `transformer.py` hoàn thành. |
+| **Thứ 3** | **Cài đặt State Machine chống ghi đè** | • Cài đặt logic trong `ddb_writer.py`: Sử dụng `ConditionExpression` hai cấp của DynamoDB để bảo vệ `is_terminal` và so sánh `phase_rank` / `delivery_attempt`.<br>• Cho phép lượt giao lại lần 2 (`delivering attempt 2`) ghi đè hợp lệ lên lần giao thất bại trước đó (`delivery_fail attempt 1`). | • Mã nguồn `ddb_writer.py` với logic Two-Level State Machine. |
+| **Thứ 4** | **Tham gia sự kiện AWS AI Community Day** | • Tham dự ngày hội công nghệ **AWS AI Community Day**: Nghe các chuyên gia chia sẻ về xu hướng Generative AI và hiện đại hóa ứng dụng đám mây.<br>• Giao lưu, kết nối networking với các bạn sinh viên ngành CNTT trường Đại học Ngoại ngữ - Tin học TP.HCM (**HUFLIT**).<br>• May mắn tham gia minigame và nhận được phần quà lưu niệm ý nghĩa từ ban tổ chức (bình giữ nhiệt và túi vải canvas AWS). | • Mở rộng mạng lưới quan hệ cộng đồng, quà lưu niệm và bài thu hoạch sự kiện. |
+| **Thứ 5** | **Tổng kết tuần & Rà soát tiến độ** | • Đánh giá tiến độ cá nhân: Hoàn thành cấu trúc dữ liệu Member 2 và nắm được kiến thức nền về Streaming.<br>• Chuẩn bị chuyển sang các tuần xử lý dữ liệu lớn chuyên sâu. | • Hoàn thiện ghi chép kỹ thuật Tuần 6. |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+---
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Kết quả & Năng lực đạt được sau tuần 6:
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+1. **Hiểu bản chất Streaming Ingestion:** Nắm được khi nào sử dụng Amazon Kinesis và phân biệt được KDS và KDF trong các bài toán luồng dữ liệu thời gian thực.
+2. **Kỹ năng làm việc nhóm hiệu quả:** Phối hợp nhịp nhàng với Techlead và các thành viên khác dựa trên Mock contracts, khởi động module Member 2 đúng tiến độ.
+3. **Mở rộng kết nối cộng đồng:** Trải nghiệm sự kiện công nghệ thực tế, học hỏi thêm nhiều góc nhìn mới từ bạn bè trường HUFLIT và cộng đồng AWS.

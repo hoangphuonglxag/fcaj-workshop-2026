@@ -1,125 +1,67 @@
 ---
-title: "Event 2"
-date: 2024-01-01
-weight: 1
+title: "AWS AI Community Day"
+date: 2026-11-18
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+> **Chủ đề chính:** Xu hướng Nghề nghiệp, Cơ hội & Thách thức trong Kỷ nguyên AI (Career Trends & Community Exchange)
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+* **Tên sự kiện:** AWS AI Community Day 2026 (Vietnam)
+* **Thời gian tham gia:** Thứ Tư, 18/11/2026
+* **Địa điểm tổ chức:** TP. Hồ Chí Minh
+* **Đơn vị tổ chức:** Cộng đồng AWS User Group Vietnam phối hợp cùng AWS Community Builders
+* **Diễn giả chính:** Giám đốc Công nghệ (CTO) Nguyễn Hoàng Hải
+* **Đối tượng tham dự:** Các chuyên gia kỹ thuật, đại diện giảng viên và đông đảo sinh viên khối ngành Công nghệ thông tin từ các trường đại học tại TP.HCM.
 
-### Mục Đích Của Sự Kiện
+---
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+### 1. Mục đích tham gia sự kiện
 
-### Danh Sách Diễn Giả
+* Lắng nghe chia sẻ từ Giám đốc Công nghệ (CTO) Nguyễn Hoàng Hải về xu hướng chuyển dịch của thị trường lao động, cơ hội và thách thức nghề nghiệp cho sinh viên trong kỷ nguyên Điện toán đám mây và Trí tuệ nhân tạo.
+* Học hỏi kinh nghiệm thực chiến, những kỹ năng mềm và tư duy cốt lõi mà các nhà tuyển dụng công nghệ tìm kiếm ở kỹ sư trẻ.
+* Mở rộng mạng lưới kết nối (**Networking**): Gặp gỡ, giao lưu cùng đại diện sinh viên và câu lạc bộ công nghệ đến từ 4 trường đại học lớn tại TP.HCM (HCMUTE, UEH, SGU, HUFLIT).
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+---
 
-### Nội Dung Nổi Bật
+### 2. Nội dung nổi bật & Thu hoạch từ sự kiện
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+Khác với các hội thảo thuần kỹ thuật chuyên sâu, sự kiện lần này mang tính chất định hướng nghề nghiệp, kết nối cộng đồng và truyền cảm hứng:
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+#### A. Chia sẻ từ Giám đốc Công nghệ (CTO) Nguyễn Hoàng Hải: Xu hướng, Cơ hội & Thách thức
+Phiên trình bày của CTO Nguyễn Hoàng Hải đã mang lại bức tranh toàn cảnh và thực tế về ngành công nghệ hiện nay:
+* **Xu hướng nghề nghiệp mới:** Sự bùng nổ của AI và Cloud đang định hình lại yêu cầu công việc; các vị trí như Cloud Engineer, Data Engineer và AI Platform Engineer đang có nhu cầu tuyển dụng rất lớn nhưng cũng đòi hỏi tiêu chuẩn năng lực cao hơn.
+* **Cơ hội và thách thức cho sinh viên:**
+  * *Cơ hội:* Tiếp cận sớm với các nền tảng đám mây chuẩn quốc tế (AWS), khả năng tham gia vào các dự án chuyển đổi số quy mô lớn của doanh nghiệp ngay từ khi còn ngồi trên ghế nhà trường.
+  * *Thách thức:* Áp lực cạnh tranh gia tăng, sự đào thải nhanh của các kỹ năng lập trình cơ bản nếu không liên tục cập nhật công nghệ mới, và yêu cầu khắt khe về tư duy giải quyết vấn đề thực tế (Problem-Solving Mindset) thay vì chỉ dừng lại ở lý thuyết sách vở.
+* **Bài học kinh nghiệm thực chiến:** Diễn giả nhấn mạnh tầm quan trọng của tính chủ động, khả năng tự học bền bỉ, kỹ năng làm việc nhóm và năng lực thích ứng linh hoạt trước những thay đổi nhanh chóng của công nghệ.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### B. Phiên giao lưu đại diện 4 trường Đại học tại TP.HCM
+Một trong những điểm nhấn đặc biệt và gần gũi nhất của chương trình là phần giới thiệu và tọa đàm giao lưu của các đại diện đến từ 4 trường đại học:
+* **Trường Đại học Sư phạm Kỹ thuật TP.HCM (HCMUTE)**
+* **Đại học Kinh tế TP.HCM (UEH)**
+* **Trường Đại học Sài Gòn (SGU)**
+* **Trường Đại học Ngoại ngữ - Tin học TP.HCM (HUFLIT)**
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+Đại diện các trường đã cùng nhau chia sẻ về phong trào học tập công nghệ, các hoạt động câu lạc bộ Cloud/AI tại trường mình, cũng như kinh nghiệm tham gia các chương trình đào tạo thực chiến như First Cloud AI Journey (FCAJ). Phiên giao lưu đã tạo nên bầu không khí gắn kết, cởi mở giữa sinh viên các trường.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+---
 
-#### Domain-Driven Design (DDD)
+### 3. Hoạt động Networking & Trải nghiệm cá nhân
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+* **Giao lưu kết nối bạn bè:** Sau các phiên chia sẻ, em đã có cơ hội trò chuyện trực tiếp cùng nhiều bạn sinh viên đến từ HCMUTE, UEH, SGU và HUFLIT. Chúng em đã trao đổi kinh nghiệm học tập, thảo luận về các chứng chỉ AWS, và chia sẻ những câu chuyện thực tập thực tế, giúp mở rộng mối quan hệ bạn bè cùng ngành.
+* **Kỷ niệm minigame may mắn:** Trong phần giao lưu tương tác cuối chương trình, em đã tham gia minigame đố vui và may mắn nhận được phần quà lưu niệm chính hãng từ ban tổ chức:
+  * **01 Bình giữ nhiệt cao cấp mang thương hiệu AWS**
+  * **01 Túi vải Canvas phong cách công nghệ**
+* **Cảm nhận chung:** Sự kiện là một buổi gặp gỡ thân mật và đầy ý nghĩa, giúp em có thêm định hướng rõ ràng về con đường phát triển sự nghiệp sau khi ra trường, đồng thời tiếp thêm động lực để hoàn thành tốt kỳ thực tập tại FCAJ.
 
-#### Event-Driven Architecture
+---
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+### 4. Hình ảnh lưu niệm sự kiện
 
-#### Compute Evolution
+#### Check-in tại sự kiện AWS AI Community Day 2026
+![Check-in tại sự kiện AWS AI Community Day 2026](/images/4-EventParticipated/4.2-Event2/comunity_day_checkin.jpg)
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
-
-### Những Gì Học Được
-
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
-
-### Ứng Dụng Vào Công Việc
-
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
-
-### Trải nghiệm trong event
-
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
-
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+#### Phần quà lưu niệm nhận được từ ban tổ chức
+![Phần quà lưu niệm bình giữ nhiệt và túi canvas AWS](/images/4-EventParticipated/4.2-Event2/comunity_day_gift.jpg)

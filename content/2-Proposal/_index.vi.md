@@ -1,108 +1,220 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-10-15
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+## Dự Án: Nền Tảng Dữ Liệu Logistics Cho GHN (GHN Logistics Analytics Platform)
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+* **Đơn vị thực hiện:** Nhóm HelloWorld
+* **Thành viên phụ trách kỹ thuật (Member 2):** Đinh Hoàng Phương (Data Engineering / Real-time Serving & State Machine)
+* **Vai trò hệ thống:** Nền tảng dữ liệu phía doanh nghiệp / đối tác tích hợp (Merchant Data Platform), kết nối trực tiếp với dịch vụ vận chuyển Giao Hàng Nhanh (GHN)
+* **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và sẵn sàng triển khai
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+---
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+## 1. Tóm Tắt Điều Hành
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+Hệ thống được thiết kế để thu thập toàn diện vòng đời dữ liệu vận đơn từ đơn vị vận chuyển Giao Hàng Nhanh (GHN) và phục vụ đồng thời hai luồng nghiệp vụ khác biệt thông qua hai đường dẫn dữ liệu chuyên biệt:
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+| Tiêu chí | Đường phục vụ vận hành | Đường phục vụ phân tích |
+|---|---|---|
+| **Nguồn dữ liệu chính** | Webhook (GHN đẩy sự kiện theo thời gian thực) | Webhook + Job đối soát bù giờ hằng ngày lúc 03:00 |
+| **Công nghệ lưu trữ** | Amazon DynamoDB (tra cứu đơn lẻ dưới 15ms) | Apache Iceberg trên Amazon S3 (Silver & Gold Tables) |
+| **Engine xử lý** | AWS Lambda (Event-driven Processor) | Amazon Athena v3 Serverless (`MERGE INTO` ACID) |
+| **Độ trễ dữ liệu** | Dưới 5 giây (Near real-time) | Tối đa 60 phút (Micro-batch) |
+| **Đối tượng sử dụng** | Đội ngũ Chăm sóc khách hàng (CSKH), Vận hành kho | Ban điều hành, Đội ngũ Kỹ sư phân tích dữ liệu (BI) |
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+Ba quyết định kiến trúc cốt lõi:
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+1. **Webhook-first kết hợp Polling đối soát định kỳ:** Tiếp nhận sự kiện qua Webhook là luồng chính. Việc quét toàn bộ (polling) đơn mở mỗi 5 phút sẽ sinh ra 17 đến 26 triệu lượt gọi API/ngày (tương đương 200 - 300 cuộc gọi/giây) và chắc chắn bị GHN chặn tần suất (rate-limit 429). Do đó, cơ chế Polling chỉ chạy 1 lần/ngày vào lúc 03:00 sáng để bù trừ các gói tin Webhook bị thất lạc do sự cố mạng.
+2. **Apache Iceberg trên Amazon S3 kết hợp Athena v3:** Vòng đời mỗi đơn hàng thay đổi trạng thái từ 5 đến 7 lần, đòi hỏi khả năng cập nhật bản ghi từng dòng (Row-level Upsert). Việc sử dụng tính năng `MERGE INTO` của Athena v3 Serverless giúp tối ưu chi phí dưới $2/tháng, loại bỏ nhu cầu duy trì cụm Glue Spark chạy nền tốn kém ($30 - $60/tháng).
+3. **Máy trạng thái miễn nhiễm ghi đè nghịch đảo (Out-of-Order Immunity):** Đơn hàng khi đã chạm mốc trạng thái kết thúc (`delivered`, `returned`, `cancelled`) sẽ được bảo vệ tuyệt đối, từ chối mọi sự kiện cập nhật cũ gửi đến muộn, ngăn ngừa lỗi ghi đè dữ liệu sai lệch.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+Tổng chi phí vận hành ước tính: **~$40/tháng**, nằm trọn vẹn trong ngân sách $200 AWS Credit cấp cho kỳ thực tập.
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+---
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+## 2. Bối Cảnh Và Vấn Đề Cần Giải Quyết
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+GHN đóng vai trò là đối tác vận chuyển chiến lược của doanh nghiệp thương mại điện tử. Dữ liệu vận đơn vừa là chứng từ hợp đồng dịch vụ giao nhận, vừa là căn cứ hạch toán thuế, đồng thời chứa thông tin định danh cá nhân (PII) cần được bảo vệ nghiêm ngặt theo **Nghị định 13/2023/NĐ-CP** và **Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15)**.
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+Ba đặc điểm kỹ thuật mang tính thách thức quyết định thiết kế hệ thống:
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+* **Quy mô xử lý lớn:** Hệ thống tiếp nhận trung bình 30.000 đơn hàng mới mỗi ngày; duy trì liên tục từ 60.000 đến 90.000 đơn hàng đang mở (chưa giao xong) tại mọi thời điểm.
+* **Biến động trạng thái liên tục (Mutable State):** Mỗi đơn hàng chuyển đổi trạng thái trung bình 5 đến 7 lần (`ready_to_pick` -> `picking` -> `storing` -> `delivering` -> `delivered`). Dữ liệu mang bản chất đột biến cao (mutable), không phải dạng chỉ ghi thêm (append-only) thuần túy.
+* **Giao diện API hạn chế truy vấn danh sách:** Hệ thống GHN không hỗ trợ API liệt kê danh sách đơn hàng đang mở (`list-orders`); lập trình viên bắt buộc phải có mã đơn hàng cụ thể (`order_code`) mới có thể truy vấn chi tiết. Do đó, danh sách mã đơn đang hoạt động phải được quản lý như một **trạng thái nội bộ của pipeline** thay vì cấu hình tĩnh.
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+---
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+## 3. Mục Tiêu Và Phạm Vi Dự Án
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+### Mục tiêu kỹ thuật
+* Thu thập 100% sự kiện trạng thái vận đơn, bảo toàn dữ liệu kể cả khi kết nối mạng giữa GHN và AWS gặp sự cố.
+* Tra cứu trạng thái đơn hàng điểm lẻ với độ trễ phản hồi dưới 15 ms phục vụ ứng dụng cổng thông tin vận hành và CSKH.
+* Cung cấp báo cáo chỉ số hiệu suất giao vận (KPIs) với tần suất làm mới dữ liệu không quá 60 phút.
+* Đảm bảo tuân thủ Luật 91/2025/QH15: người dùng tầng BI hoàn toàn không nhìn thấy dữ liệu PII thô của khách hàng.
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+### Ngoài phạm vi dự án
+* Không quản lý danh mục sản phẩm, kho hàng vật lý, và đối soát công nợ tiền mặt trực tiếp.
+* Không thay thế hệ thống Quản lý Đơn hàng (OMS) lõi của doanh nghiệp.
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+---
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+## 4. Kiến Trúc Giải Pháp Đề Xuất
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+![Sơ đồ kiến trúc tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
+
+```mermaid
+graph TD
+  WH[GHN Webhook] --> APIGW[Amazon API Gateway]
+  APIGW --> RECEIVER[Webhook Receiver Lambda]
+  RECEIVER --> RAW[Amazon S3 Raw]
+  RECEIVER --> FIFO[Amazon SQS FIFO]
+  CRON[EventBridge Cron 03:00] --> RECON[Reconciliation Lambda]
+  RECON --> FIFO
+  FIFO --> PROC[Processor Lambda]
+  PROC --> DDB[Amazon DynamoDB Orders]
+  PROC --> DLQ[Amazon SQS DLQ]
+  PROC --> BRONZE[Amazon S3 Bronze Parquet]
+  BRONZE --> MERGE[Amazon Athena v3]
+  MERGE --> EVENTS[Iceberg silver.order_events]
+  MERGE --> ORDERS[Iceberg silver.orders]
+  EVENTS --> GOLD[Iceberg gold.delivery_kpis]
+  ORDERS --> QS[Amazon QuickSight]
+  GOLD --> QS
+```
+
+### 4.1. Phân tầng dữ liệu và Nguồn sự thật (Single Source of Truth)
+
+| Tầng | Vị trí lưu trữ vật lý | Đóng vai trò Nguồn sự thật cho | Thời gian lưu trữ (TTL) |
+|---|---|---|---|
+| **Raw Layer** | S3 `s3://ghn-lakehouse-raw/` | Bản sao nguyên vẹn của mọi payload JSON từ GHN | 30 ngày (Lifecycle) |
+| **Bronze Layer** | S3 `s3://ghn-lakehouse-bronze/` | Dữ liệu trung gian chuẩn hóa định dạng Parquet | 90 ngày |
+| **Silver Orders** | Apache Iceberg `silver.orders` | Trạng thái hiện hành mới nhất của từng đơn hàng | Lưu trữ vĩnh viễn |
+| **Silver Events** | Apache Iceberg `silver.order_events` | Toàn bộ chuỗi lịch sử chuyển đổi trạng thái đơn | Lưu trữ vĩnh viễn |
+| **Gold Layer** | Apache Iceberg `gold.delivery_kpis` | Bảng tổng hợp các chỉ số KPI theo ngày và tuyến | Lưu trữ vĩnh viễn |
+| **Serving Layer** | Amazon DynamoDB `Orders` table | Tra cứu đơn điểm lẻ phục vụ CSKH và Webhook deduplication | Vĩnh viễn (hoặc theo vòng đời vận đơn) |
+| **Dead-Letter Queue** | Amazon SQS DLQ | Ghi vết các bản tin lỗi để phân tích và replay | 14 ngày |
+
+### 4.2. Tầm quan trọng của Tầng Raw
+Bộ thu nạp Webhook ghi nhận dữ liệu vào Amazon S3 Raw **trước** khi gửi tin nhắn vào SQS FIFO. Trong tình huống hệ thống xử lý phía sau quá tải, lỗi cấu hình schema hoặc Lambda bị ngắt, toàn bộ dữ liệu gốc vẫn an toàn trên S3, sẵn sàng cho quy trình Replay mà không bị mất mát bất kỳ sự kiện nào.
+
+---
+
+## 5. Thiết Kế Chi Tiết Các Thành Phần Kỹ Thuật
+
+### 5.1. Máy trạng thái phân cấp chống lỗi tin nhắn đến muộn (Out-of-Order State Machine)
+
+Hệ thống phân loại toàn bộ trạng thái đơn hàng của GHN thành 4 cấp độ thứ bậc logic:
+
+* **Cấp 1 - Giai đoạn Lấy hàng:** `ready_to_pick` -> `picking` -> `picked`
+* **Cấp 2 - Giai đoạn Vận chuyển kho:** `storing` -> `sorting` -> `transporting`
+* **Cấp 3 - Vòng lặp Giao hàng & Thử lại:** `delivering` -> `delivery_fail` -> (chờ giao lại) -> `delivering`
+* **Cấp 4 - Trạng thái Kết thúc (Terminal States):** `delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`
+
+Quy tắc ưu tiên so sánh bản ghi khi có tranh chấp dữ liệu:
+
+```
+is_terminal > delivery_attempt > phase_rank > updated_at
+```
+
+1. **Trạng thái kết thúc là bất biến:** Khi đơn hàng đã đạt trạng thái kết thúc (ví dụ: `delivered`), hệ thống kích hoạt cờ `is_terminal = true`. Mọi gói tin đến muộn thuộc giai đoạn giao hàng trước đó đều bị từ chối cập nhật.
+2. **Bộ đếm lượt giao hàng (Delivery Attempt Counter):** `delivery_attempt = 1 + số lần xuất hiện delivery_fail trước đó`. Lượt giao thứ hai (`attempt = 2`) luôn có quyền ưu tiên ghi đè lên lượt giao thứ nhất (`attempt = 1`).
+3. **Thứ tự nội bộ lượt giao (Phase Rank):** Trong cùng một lượt giao, trạng thái `delivering` (rank 40) không được phép ghi đè lên `delivery_fail` (rank 50) kể cả khi có sai lệch đồng hồ hệ thống.
+
+Cơ chế này được hiện thực hóa đồng bộ trên cả **Amazon DynamoDB** (bằng `ConditionExpression`) và **Apache Iceberg** (thông qua câu lệnh SQL `MERGE INTO` kết hợp hàm phân tích `ROW_NUMBER()`).
+
+### 5.2. Đảm bảo tính lũy thừa (Idempotency) trên từng mắt xích
+
+* **Từ Webhook vào SQS FIFO:** Sinh khóa `MessageDeduplicationId = sha256(order_code || status || updated_at || weight || cod)` giúp SQS loại bỏ tức thì các bản tin trùng lặp trong cửa sổ 5 phút.
+* **Từ Lambda Processor vào DynamoDB:** Sử dụng khóa chính phân vùng `pk = ORDER#{order_code}` kết hợp biểu thức điều kiện ghi `attribute_not_exists(pk)` để loại bỏ việc ghi đè vô nghĩa khi nhận bản tin lặp.
+* **Từ Bronze vào Silver Iceberg:** Tạo khóa sự kiện duy nhất `event_id = sha256(order_code || status || updated_at)` và chỉ chèn khi `WHEN NOT MATCHED`, đảm bảo số dòng không bao giờ bị tăng đột biến khi chạy lại job.
+
+---
+
+## 6. Định Nghĩa Bộ Chỉ Số Hiệu Suất Giao Vận (Logistics KPIs)
+
+Hệ thống tự động tổng hợp 4 chỉ số đo lường hiệu quả cốt lõi phục vụ kinh doanh:
+
+1. **First-Attempt Delivery Rate (FADR - Tỷ lệ giao thành công lần đầu):**  
+   Đo lường năng lực giao hàng ngay trong lần phát đầu tiên của shipper:
+   `FADR = (Số đơn delivered với attempt = 1) / (Tổng số đơn hoàn tất lượt giao 1)`
+2. **Return Rate (Tỷ lệ hoàn hàng):**  
+   Xác định tỷ lệ hàng bị trả về kho theo nhóm đoàn hệ (cohort 7 - 10 ngày):
+   `Return Rate = (Số đơn returned) / (Tổng số đơn đã kết thúc)`
+3. **On-Time Delivery Rate (OTDR - Tỷ lệ giao hàng đúng hẹn):**  
+   Đo lường mức độ đáp ứng cam kết SLA thời gian giao:
+   `OTDR = (Số đơn delivered có delivered_at <= sla_committed_at) / (Tổng số đơn delivered)`
+4. **Pick-to-Delivery Lead Time (Thời gian giao hàng toàn trình):**  
+   Thời gian trung bình tính từ lúc lấy hàng thành công tại kho người gửi đến khi giao tận tay người nhận:
+   `Lead Time = AVG(delivered_at - picked_at)`
+
+---
+
+## 7. Bảo Mật Và Tuân Thủ (Luật 91/2025/QH15 & Nghị Định 13/2023/NĐ-CP)
+
+* **Mã hóa dữ liệu lưu trữ (Encryption at Rest):** Toàn bộ dữ liệu trên S3, DynamoDB và SQS đều được mã hóa bằng khóa quản lý bởi khách hàng (AWS KMS Customer Managed Keys - CMK) với cơ chế tự động xoay khóa định kỳ hằng năm.
+* **Mặt nạ dữ liệu động cho tầng BI (Dynamic Data Masking):** Tạo View truy vấn bảo mật `ghn_analytics.orders_masked` trên Athena để ẩn các trường dữ liệu nhạy cảm:
+  * Số điện thoại khách hàng (`to_phone`): che mờ chỉ giữ 3 số đầu và 2 số cuối (ví dụ: `090*****89`).
+  * Tên khách hàng (`to_name`): thu gọn thành ký tự đầu (ví dụ: `N***`).
+* **Thực thi Quyền được lãng quên (Right to be Forgotten):** Khi nhận được yêu cầu xóa hợp lệ từ chủ thể dữ liệu, hệ thống cập nhật giá trị các trường PII thành `'REDACTED'` trên cả DynamoDB và bảng `silver.orders`. Tầng S3 Raw tự động làm sạch sau 30 ngày theo vòng đời lưu trữ.
+
+---
+
+## 8. Kế Hoạch Kiểm Thử Toàn Diện (Testing & QA)
+
+Dự án thiết lập bộ kiểm thử tự động gồm **69 kịch bản kiểm thử (test cases)** thực thi độc lập không phụ thuộc mạng (`python run_tests.py`), bao phủ 100% các logic nghiệp vụ quan trọng.
+
+Hệ thống được kiểm định độ bền thông qua 6 kịch bản Chaos Test trên môi trường mô phỏng LocalStack và Docker Trino Iceberg:
+* **TC-01:** Bảo toàn thứ tự tuần tự của chuỗi sự kiện Webhook trên SQS FIFO.
+* **TC-02:** Xử lý chính xác kịch bản giao lại lần 2 (`delivering(1)` -> `delivery_fail` -> `delivering(2)` -> `delivered`).
+* **TC-03:** Kháng sự kiện đến muộn (`delivered` ghi nhận lúc 11:00 không bị gói tin `delivering(1)` gửi đến lúc 11:05 ghi đè).
+* **TC-04:** Tính lũy thừa của bảng nhật ký `order_events` khi replay cùng một tệp dữ liệu.
+* **TC-05:** Tự động bung tách mảng `log` lịch sử thành từng dòng sự kiện riêng biệt.
+* **TC-06:** Khả năng tương thích hoàn toàn của cú pháp `MERGE INTO` giữa môi trường kiểm thử Trino và môi trường AWS Athena v3.
+
+---
+
+## 9. Dự Toán Chi Phí Chi Tiết (Cost & FinOps Estimation)
+
+Ước tính chi phí vận hành hằng tháng trên nền tảng AWS cho quy mô 30.000 đơn/ngày:
+
+| Dịch vụ AWS | Cấu hình & Tải tính toán dự kiến | Chi phí ước tính / tháng |
+|---|---|---|
+| **Amazon API Gateway + AWS Lambda** | Receiver (~100.000 req/tháng) + Processor + Reconciliation | ~$1.20 |
+| **Amazon SQS FIFO** | Hàng đợi đệm bảo đảm thứ tự tuần tự tuyệt đối | ~$0.40 |
+| **Amazon S3** | 10 GB Raw (kèm lifecycle) + 20 GB Silver/Gold Iceberg | ~$1.20 |
+| **Amazon DynamoDB** | Chế độ On-demand (~1 triệu lượt ghi + 2 triệu lượt đọc) | ~$2.50 |
+| **Amazon Athena v3 Serverless** | `MERGE INTO` chạy 24 lần/ngày x ~50 MB quét + phân tích BI | ~$1.50 |
+| **Amazon QuickSight** | 1 Author License + Reader sessions phân tích | ~$29.00 |
+| **AWS KMS, CloudWatch, Secrets Manager** | Quản lý khóa KMS, Log retention 14 ngày, Budget alerts | ~$4.50 |
+| **Tổng cộng** | **Hệ thống Lakehouse hoàn chỉnh, End-to-End, có Dashboard BI** | **~$40.30 / tháng** |
+
+Ngân sách nằm hoàn toàn trong giới hạn **$200 AWS Credit** được tài trợ cho 3 tháng thử nghiệm của chương trình thực tập.
+
+---
+
+## 10. Quản Trị Rủi Ro Và Giải Pháp Giảm Thiểu
+
+| Rủi ro kỹ thuật | Mức độ | Hậu quả tiềm ẩn | Giải pháp khắc phục đề xuất |
+|---|---|---|---|
+| Gián đoạn kết nối Webhook giữa GHN và AWS | Trung bình | Sự kiện cập nhật không tới, đơn bị đứng trạng thái | Job đối soát chạy 03:00 hằng ngày tự động rà soát và bù đắp sự kiện; mảng `log` bảo toàn đầy đủ các bước trung gian |
+| Xung đột ghi đồng thời trên Iceberg (OCC Conflict) | Thấp | Xung đột commit giữa tác vụ nén tệp và tác vụ merge | Sử dụng AWS Step Functions điều phối tuần tự; tách tác vụ `OPTIMIZE` / `VACUUM` sang khung giờ 02:00 sáng |
+| GHN bổ sung mã trạng thái nghiệp vụ mới | Trung bình | Hệ thống không nhận diện được trạng thái | Áp dụng chính sách `unknown_state`: tự động gán nhãn an toàn và đưa vào bảng cảnh báo ngoại lệ, không làm gián đoạn pipeline |
+| Phát sinh chi phí đột biến do truy vấn quét dữ liệu lớn | Thấp | Vượt định mức ngân sách tài trợ | Cấu hình AWS Budget Alert cảnh báo ở ngưỡng 80%; thiết lập tham số `bytes_scanned_cutoff_per_query = 10 GB` trên Athena |
+
+---
+
+## 11. Kế Hoạch Triển Khai Chi Tiết (Implementation Roadmap)
+
+* **Tuần 1 - Môi trường mô phỏng cục bộ & Luồng phục vụ nhanh:**  
+  Dựng Docker Compose (Trino, Iceberg REST, MinIO, LocalStack). Kiểm thử máy trạng thái phân cấp trong bộ điều phối `OrderWriter`. Thiết lập API Gateway Webhook Receiver kết nối SQS FIFO.
+* **Tuần 2 - Tầng Lakehouse Iceberg & Athena Serverless:**  
+  Khai báo cấu trúc bảng Iceberg `orders` và `order_events` trên AWS Glue Data Catalog bằng AWS CDK. Tối ưu câu lệnh `MERGE INTO` đảm bảo tính lũy thừa.
+* **Tuần 3 - Quản trị an toàn dữ liệu & Kiểm thử Chaos:**  
+  Thiết lập mã hóa AWS KMS CMK, tạo Masking View che mờ dữ liệu PII và hoàn thiện quy trình Redaction. Chạy nghiệm thu toàn bộ 6 kịch bản Chaos Test (TC-01 đến TC-06).
+* **Tuần 4 - Đóng gói Staging trên AWS & Xây dựng Dashboard BI:**  
+  Triển khai toàn bộ hạ tầng bằng AWS CDK lên môi trường AWS Cloud. Kết nối Amazon QuickSight và trực quan hóa 4 chỉ số KPI vận hành giao nhận. Hoàn thiện tài liệu vận hành và chuyển giao runbook.

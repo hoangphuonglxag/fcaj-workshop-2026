@@ -1,57 +1,34 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-18
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Finalize end-to-end system integration for the team Workshop (**GHN Logistics Analytics Platform**): Seamless integration across Webhook Receiver -> SQS FIFO -> Lambda Processor -> DynamoDB & S3 Bronze Parquet -> Athena Iceberg Silver/Gold.
+* Study and implement enterprise encryption with **AWS Key Management Service (AWS KMS)** (data at rest and in transit).
+* Establish automated **Data Quality** validation using **AWS Glue Data Quality** (DQDL rules).
+* Apply cloud financial engineering principles (**FinOps / Cost Optimization**) across the entire Workshop data infrastructure.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+---
 
+### Tasks Completed This Week:
 
-### Week 11 Achievements:
+| Day | Focus Area | Task Scope & Execution Plan | Key Deliverable |
+| :---: | :--- | :--- | :--- |
+| **Fri** | **End-to-End Pipeline Integration** | • Integrated all 5 member domains: Webhook simulation -> SQS FIFO -> Processor writing to DynamoDB and S3 Bronze -> Athena v3 MERGE updating Iceberg Silver/Gold.<br>• Verified end-to-end flow, confirming latency from webhook arrival to serving readiness is $< 1$ second. | • Fully synchronized end-to-end data pipeline. |
+| **Sat** | **Enterprise Encryption (AWS KMS)** | • **Encryption at Rest:** Evaluated SSE-S3 vs SSE-KMS (Customer Managed Keys - CMK); configured encryption for S3 buckets and DynamoDB tables.<br>• **Encryption in Transit:** Enforced HTTPS / TLS 1.2+ across endpoints via bucket policies matching `aws:SecureTransport = true`. | • [AWS KMS Developer Guide](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)<br>• System cryptographic security configuration. |
+| **Mon** | **Automated Data Quality Assurance** | • **Data Quality Imperatives:** Preventing null, corrupted, or duplicate payloads from propagating into downstream dashboards.<br>• **AWS Glue Data Quality:** Formulated Data Quality Definition Language (DQDL) assertions: `Completeness "order_code" = 1.0`, `IsUnique "event_id"`, `ColumnValues "shipping_fee" >= 0`.<br>• Automated alerts triggered when data quality scores drop below acceptable thresholds. | • [AWS Glue Data Quality Guide](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html)<br>• DQDL ruleset for order events. |
+| **Tue** | **FinOps & Cost Governance** | • **Budget Governance:** Configured **AWS Budgets** to trigger email notifications when expenses reach predefined thresholds.<br>• **Workshop Cost Optimizations:**<br>&emsp; + S3: Snappy-compressed Parquet + Partitioning + Lifecycle transitions to Glacier after 90 days.<br>&emsp; + DynamoDB: On-Demand Capacity Mode ensuring zero idle maintenance costs.<br>&emsp; + Athena: Enforcing per-query scan limits within the designated Workgroup. | • [AWS Well-Architected Framework: Cost Optimization](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)<br>• Cost estimation model for the platform. |
+| **Wed** | **Load Testing & Fault Tolerance** | • Coordinated with Member 5 to execute stress-testing scripts: Concurrently firing thousands of simulated orders to confirm zero throttling.<br>• Audited CloudWatch Alarms and validated SQS Dead-Letter Queue (DLQ) behavior. | • High-load resilience test report. |
+| **Thu** | **Synthesis & Final Week Preparation** | • Team milestone review: Confirmed 100% technical delivery of all Workshop components.<br>• Prepared sprint backlog for Week 12 to finalize the comprehensive Internship Report. | • Week 12 execution plan. |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+---
 
-* Successfully created and configured an AWS Free Tier account.
+### Key Competencies Achieved:
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. **Production System Integration:** End-to-end execution of the GHN Logistics Analytics Platform spanning ingestion, real-time serving, lakehouse storage, and analytics.
+2. **Security & Quality Engineering:** Mastered data encryption with AWS KMS, automated quality validation with Glue Data Quality, and cost optimization via FinOps principles.
