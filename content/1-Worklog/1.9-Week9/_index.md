@@ -1,34 +1,31 @@
 ---
 title: "Week 9 Worklog"
-date: 2026-12-04
+date: 2026-12-02
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-### Week 9 Objectives:
+### Week 9 Objectives (30/11/2026 - 04/12/2026 | Status: Current Week - Updated 02/12/2026):
 
-* Master **Workflow Orchestration** principles in modern data engineering using **Apache Airflow** and **Amazon MWAA (Managed Workflows for Apache Airflow)**.
-* Understand the paradigm of **Data Pipelines as Code** modeled through **DAGs (Directed Acyclic Graphs)**.
-* Kick off the team Workshop project: Finalize the **GHN Logistics Analytics Platform Proposal** and take ownership of **Member 2: Real-time Serving & State Machine Engineer**.
-* Set up a local Apache Airflow sandbox environment using Docker Compose on personal machines.
+* Master **Workflow Orchestration** using **Apache Airflow** and **Amazon MWAA (Managed Workflows for Apache Airflow)**.
+* Author **Data Pipelines as Code** structured as **DAGs (Directed Acyclic Graphs)**.
+* Run Apache Airflow locally via Docker Compose and standardize the entire 12-week Worklog schedule to **Mon - Wed - Fri**.
+* Kick off core implementation of the **GHN Logistics Analytics Platform** team Workshop as **Member 2: Real-time Serving & State Machine Engineer**.
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### Weekly Learning & Project Schedule (Mon - Wed - Fri):
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Study Tools |
+| Day | Focus Area | Detailed Study Content & Tasks | Status & Deliverables |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Workflow Orchestration Principles** | • **Why Cron Schedulers Fall Short:** Managing inter-task dependencies, automated backoff retries, and historical data backfilling.<br>• **DAG Fundamentals (Directed Acyclic Graph):** Graphical representation of directed task execution workflows.<br>• **Airflow Components:** Scheduler, Webserver UI, Celery Workers, MetaDatabase, and message queues. | • [Data Orchestration Concepts](https://aws.amazon.com/what-is/data-orchestration/)<br>• [Apache Airflow Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html) |
-| **Sat** | **Airflow Architecture & DAG Authoring** | • **DAG Building Blocks:** Operators (PythonOperator, BashOperator, S3CreateObjectOperator), Sensors (pausing until S3 files land), XComs.<br>• **Code Patterns:** Declaring `default_args`, `schedule_interval`, and bitshift dependency syntax `task_a >> [task_b, task_c] >> task_d`. | • [Authoring Airflow DAGs Tutorial](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html)<br>• [Airflow AWS Provider Documentation](https://airflow.apache.org/docs/apache-airflow-providers-amazon/stable/index.html) |
-| **Mon** | **Amazon MWAA (Managed Workflows for Airflow)** | • **Managed Service Model:** Managed provisioning, automatic Celery worker autoscaling, and native integration with IAM and CloudWatch Logs.<br>• **Deployment Flow:** Storing DAG files, `requirements.txt` dependencies, and custom `plugins.zip` inside a dedicated Amazon S3 bucket. | • [Amazon MWAA User Guide](https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html)<br>• [MWAA Best Practices Guide](https://docs.aws.amazon.com/mwaa/latest/userguide/best-practices.html) |
-| **Tue** | **Team Workshop Project Kickoff** | • 5-member team alignment: Review Architecture v5.0 of the **GHN Logistics Analytics Platform**.<br>• Formally accept ownership of **Member 2**: Real-time Serving & DynamoDB Order State Machine.<br>• Align data contract schemas with the Tech Lead and teammates. | • Project documents: `docs/PROPOSAL.md` and `docs/TEAM_TIMELINE.md`. |
-| **Wed** | **Local Airflow Hands-on with Docker** | • Download standard Apache Airflow `docker-compose.yaml`.<br>• Launch local Airflow cluster using `docker compose up -d`.<br>• Author an end-to-end Python DAG: Ingest sample data, perform transformations, write Parquet, and inspect Graph View at `http://localhost:8080`. | • [Running Airflow in Docker Guide](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html)<br>• Hands-on: Building a complete local ETL DAG |
-| **Thu** | **Synthesis & Sprint Planning** | • Synthesize Airflow competencies and organize development milestones for Member 2 modules in Week 10. | • Milestone progress report. |
+| **Mon**<br>(30/11) | **Workflow Orchestration & Authoring Apache Airflow DAGs** | • **Beyond Cron Jobs:** Task dependencies, automated retries, historical backfills; **DAG** concepts and Airflow components (Scheduler, Webserver, Celery Workers, Metadata DB).<br>• **DAG Authoring:** Operators (`PythonOperator`, `BashOperator`, `S3CreateObjectOperator`), Sensors, XComs; configuring `default_args`, `schedule_interval`, and execution flows (`task_a >> [task_b, task_c] >> task_d`). | • **Completed (30/11)**<br>• [Apache Airflow Core Concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html)<br>• [Authoring Airflow DAGs](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html) |
+| **Wed**<br>(02/12) | **Amazon MWAA, Local Airflow Docker Lab & Worklog Standardization** | • **Amazon MWAA:** Fully managed AWS Airflow with auto-scaling Celery workers, IAM Role integration, and CloudWatch Logs; deploying DAGs and `requirements.txt` via S3.<br>• **Local Docker Lab:** Launched local Airflow (`docker compose up -d`), built a sample Pandas-to-Parquet ETL DAG, and verified Graph View at `http://localhost:8080`.<br>• **Report Update (02/12):** Reorganized all 12 bilingual Worklog weeks strictly to **Mon - Wed - Fri** with exact calendar dates through the current week and enabled full Hugo page rendering. | • **In Progress Today (02/12)**<br>• [Amazon MWAA User Guide](https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html)<br>• Standardized all 24 Worklog pages on the report site |
+| **Fri**<br>(04/12) | **Team Workshop Implementation Kickoff & Member 2 Contracts** | • **5-Member Team Sync (HelloWorld Group):** Finalize Architecture v5.0 review for the **GHN Logistics Analytics Platform** (Webhook-first, SQS FIFO, DynamoDB Serving, Athena v3 Iceberg Lakehouse).<br>• **Lock Member 2 Contracts:** Align SQS FIFO inbound payloads and DynamoDB / Bronze Parquet outbound schemas with the Techlead and Member 3 ahead of Week 10 development. | • **Planned (04/12)**<br>• Team docs: `docs/PROPOSAL.md`, `docs/TEAM_TIMELINE.md`<br>• Week 10 Member 2 engineering checklist |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Outcomes & Competencies Achieved:
 
-1. **DAG Authoring Fluency:** Confidently write modular Python DAGs on Apache Airflow featuring robust error handling, retries, and task dependencies.
-2. **Smooth Workshop Execution:** Clear understanding of project domain boundaries and individual deliverables within the team.
+1. **DAG Engineering Fluency:** Design and code resilient Python DAGs managing dependencies and failure retries.
+2. **Implementation Readiness:** Lock end-to-end interface contracts for the Member 2 Real-time Serving & State Machine module.

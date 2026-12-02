@@ -6,33 +6,28 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-### Mục tiêu tuần 7:
+### Mục tiêu tuần 7 (16/11/2026 - 20/11/2026 | Trạng thái: Đã hoàn thành):
 
-* Nắm vững kiến trúc xử lý dữ liệu hàng loạt (**Batch ETL Processing**) trên môi trường Serverless với **AWS Glue ETL**.
-* Hiểu cách AWS Glue trừu tượng hóa và tối ưu hóa **Apache Spark** thông qua đơn vị tính toán **DPU (Data Processing Unit)**.
-* Phân biệt cấu trúc dữ liệu độc quyền **AWS Glue DynamicFrame** và **Apache Spark DataFrame standard**.
-* Khắc phục vấn đề kinh điển trong Big Data: **Small Files Problem** trên Amazon S3 bằng các kỹ thuật `.coalesce()` và `.repartition()`.
-* Tìm hiểu cơ chế xử lý gia tăng (**Glue Job Bookmarks**) để chỉ xử lý dữ liệu mới phát sinh trong lần chạy tiếp theo.
-* Tìm hiểu xu hướng Data Lakehouse hiện đại với **Apache Iceberg** trên AWS Glue.
-* Cài đặt và thực hành viết script **PySpark** trực tiếp trên máy tính cá nhân mà không cần tài khoản AWS.
+* Nắm vững kiến trúc xử lý dữ liệu hàng loạt (**Batch ETL Processing**) trên môi trường Serverless với **AWS Glue ETL** và **Apache Spark**.
+* Hiểu đơn vị tính toán **DPU (Data Processing Unit)** và phân biệt cấu trúc **AWS Glue DynamicFrame** với **Apache Spark DataFrame**.
+* Khắc phục **Small Files Problem** trên Amazon S3 bằng `.coalesce()`, `.repartition()` và cơ chế xử lý gia tăng **Glue Job Bookmarks**.
+* Tìm hiểu định dạng bảng mở **Apache Iceberg** trên AWS Glue và thực hành viết script **PySpark** cục bộ trên máy cá nhân.
+* Tham dự sự kiện cộng đồng **AWS AI Community Day 2026** (Thứ 4, 18/11/2026) để giao lưu định hướng nghề nghiệp cùng CTO Nguyễn Hoàng Hải và sinh viên các trường đại học.
 
 ---
 
-### Các đề mục kiến thức cần học & nghiên cứu trong tuần:
+### Các đề mục kiến thức học & hoạt động trong tuần (Lịch học: Thứ 2 - Thứ 4 - Thứ 6):
 
-| Thứ | Chủ đề trọng tâm | Chi tiết nội dung cần tìm hiểu & Từ khóa cốt lõi | Tài liệu & Công cụ học tập đề xuất |
+| Thứ | Chủ đề trọng tâm | Chi tiết nội dung tìm hiểu & Hoạt động thực hiện | Tài liệu & Kết quả đạt được |
 | :---: | :--- | :--- | :--- |
-| **Thứ 6** | **Kiến trúc AWS Glue ETL & DPU** | • **Bản chất Glue ETL:** Môi trường chạy Apache Spark hoàn toàn Serverless (khởi động nhanh, tự động mở rộng theo tải).<br>• **Đơn vị DPU (Data Processing Unit):** 1 DPU tương đương 4 vCPUs và 16 GB RAM.<br>• **Các loại Worker:** G.1X (1 DPU), G.2X (2 DPU cho tác vụ nặng RAM/ML), G.4X / G.8X, Standard (legacy).<br>• **Mô hình chi phí:** Tính tiền theo số lượng DPU nhân với thời gian chạy (tính theo giây). | • [AWS Glue ETL Architecture](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl.html)<br>• [Understanding AWS Glue Worker Types](https://docs.aws.amazon.com/glue/latest/dg/add-job.html#worker-types) |
-| **Thứ 7** | **Spark DataFrame vs Glue DynamicFrame** | • **Spark DataFrame:** Yêu cầu schema cố định, chặt chẽ (strict schema). Nếu gặp trường dữ liệu xung đột (lúc là int, lúc là string) sẽ dễ bị crash.<br>• **Glue DynamicFrame:** Cấu trúc tự thích ứng kiểu dữ liệu (DynamicRecord).<br>• **Các phép biến đổi tích hợp:** `ResolveChoice` (xử lý kiểu dữ liệu xung đột), `DropNullFields`, `ApplyMapping` (đổi tên cột và ép kiểu nhanh chóng). | • [Working with DynamicFrames](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html)<br>• Chuyển đổi qua lại: `toDF()` và `fromDF()` |
-| **Thứ 2** | **Xử lý gia tăng: Glue Job Bookmarks** | • **Khái niệm Job Bookmarks:** Cơ chế của AWS Glue để ghi nhớ trạng thái các file trên S3 đã được đọc ở lần chạy trước.<br>• **3 trạng thái cấu hình:** *Enable* (chỉ đọc file mới tải lên S3), *Disable* (luôn đọc lại toàn bộ thư mục), *Pause* (giữ nguyên mốc checkpoint cũ).<br>• **Ứng dụng:** Xây dựng đường ống ETL hàng ngày chỉ nạp dữ liệu gia tăng (Incremental Data Loading) mà không lo bị trùng lặp bản ghi. | • [Tracking Processed Data Using Job Bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)<br>• Lưu ý: Điều kiện để Bookmark hoạt động trên định dạng file S3 |
-| **Thứ 3** | **Giải quyết Small Files Problem & Partitioning** | • **Vấn đề tệp nhỏ (Small Files Problem):** Khi streaming hoặc IoT sinh ra hàng chục ngàn file nhỏ vài chục KB trên S3, làm chậm tốc độ đọc của Spark và Athena nghiêm trọng.<br>• **Kỹ thuật tối ưu:**<br>&emsp; + Dùng `.coalesce(n)` hoặc `.repartition(n)` để gộp file trước khi ghi ra S3.<br>&emsp; + Dùng thuộc tính `groupFiles: "inPartition"` trong AWS Glue để gộp các file nhỏ thành 1 split tính toán.<br>• **Ghi file chuẩn:** Xuất dữ liệu ra S3 định dạng Parquet kèm partition cột. | • [Handling Small Files Problem on AWS Glue](https://aws.amazon.com/blogs/big-data/load-data-into-amazon-s3-using-aws-glue-and-mitigate-the-small-file-problem/)<br>• [Spark Coalesce vs Repartition Guide](https://spark.apache.org/docs/latest/api/python/) |
-| **Thứ 4** | **Thực hành PySpark Local không cần thẻ** | • **Cài đặt môi trường:** Cài đặt Java JDK 11/17 và cài PySpark bằng lệnh `pip install pyspark` trên máy tính.<br>• **Viết script PySpark:**<br>&emsp; + Tạo `SparkSession.builder.appName("LocalETL").getOrCreate()`.<br>&emsp; + Đọc file CSV thô, lọc bỏ dòng null, chuyển đổi kiểu ngày tháng, tính toán doanh thu tổng.<br>&emsp; + Lưu kết quả ra ổ đĩa dưới dạng partitioned Parquet: `.write.partitionBy("year").parquet(...)`. | • [PySpark Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)<br>• Bài tập mẫu: Viết ETL chuyển đổi dữ liệu bán hàng từ CSV sang Parquet bằng PySpark |
-| **Thứ 5** | **Modern Lakehouse: Apache Iceberg & Tổng kết** | • **Khái niệm Apache Iceberg:** Bảng mở (Open Table Format) mang các tính năng của Database (ACID Transactions, Time Travel, Schema Evolution) lên Data Lake S3.<br>• **Hỗ trợ của AWS:** Glue và Athena hỗ trợ đọc ghi Iceberg nguyên bản.<br>• Tổng hợp kiến thức và xây dựng checklist tối ưu hóa hiệu năng một Glue ETL Job. | • [Using Apache Iceberg with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html) |
+| **Thứ 2**<br>(16/11) | **Kiến trúc AWS Glue ETL, DPU & DynamicFrame** | • **AWS Glue ETL & DPU:** Môi trường chạy Apache Spark Serverless; 1 DPU = 4 vCPUs + 16 GB RAM; phân biệt Worker types (`G.1X`, `G.2X`, `G.4X`); mô hình tính phí theo DPU-giờ (làm tròn theo giây).<br>• **Spark DataFrame vs Glue DynamicFrame:** So sánh schema nghiêm ngặt với cấu trúc tự thích ứng `DynamicRecord`; các phép biến đổi `ResolveChoice`, `DropNullFields`, `ApplyMapping` và chuyển đổi qua lại `toDF()` / `fromDF()`. | • [AWS Glue ETL Architecture](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl.html)<br>• [Working with DynamicFrames](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html) |
+| **Thứ 4**<br>(18/11) | **Glue Bookmarks, Small Files & Tham dự AWS AI Community Day** | • **Glue Job Bookmarks & Small Files Problem:** Cơ chế ghi nhớ file đã đọc (*Enable / Disable / Pause*) phục vụ nạp gia tăng; tối ưu gộp file nhỏ trên S3 bằng `.coalesce()`, `.repartition()` và thuộc tính `groupFiles: "inPartition"`.<br>• **Sự kiện AWS AI Community Day 2026 (18/11/2026):** Lắng nghe chia sẻ định hướng nghề nghiệp từ CTO Nguyễn Hoàng Hải, giao lưu cùng đại diện sinh viên 4 trường đại học (HCMUTE, UEH, SGU, HUFLIT) và tham gia minigame nhận quà lưu niệm AWS. | • [AWS Glue Job Bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)<br>• [Handling Small Files on AWS Glue](https://aws.amazon.com/blogs/big-data/load-data-into-amazon-s3-using-aws-glue-and-mitigate-the-small-file-problem/)<br>• Bài thu hoạch Event 2 |
+| **Thứ 6**<br>(20/11) | **Thực hành PySpark Local & Apache Iceberg Lakehouse** | • **Thực hành PySpark cục bộ:** Cài đặt Java JDK & `pip install pyspark`; viết script tạo `SparkSession`, đọc CSV thô, lọc null, ép kiểu, tính tổng doanh thu và xuất partitioned Parquet (`.write.partitionBy("year").parquet(...)`).<br>• **Modern Lakehouse với Apache Iceberg:** Tìm hiểu định dạng bảng mở mang lại giao dịch ACID, Time Travel và Schema Evolution trực tiếp trên S3; tổng hợp checklist tối ưu hiệu năng Glue ETL Job. | • [PySpark Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)<br>• [Using Apache Iceberg with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html) |
 
 ---
 
 ### Tiêu chí & Năng lực cần đạt sau tuần 7:
 
-1. **Thành thạo tư duy biến đổi dữ liệu (ETL):** Nắm vững các bước Extract (đọc S3/Database) -> Transform (làm sạch, ép kiểu, aggregate) -> Load (ghi Parquet chuẩn partition vào Curated Zone).
-2. **Kỹ năng giải quyết bài toán Big Data:** Hiểu rõ tác hại của Small Files và biết cách kiểm soát số lượng tệp đầu ra khi ghi dữ liệu lớn.
-3. **Lập trình PySpark cơ bản:** Tự tin đọc hiểu và viết được các phép biến đổi DataFrame thông dụng bằng PySpark.
+1. **Thành thạo tư duy biến đổi dữ liệu (ETL):** Nắm vững quy trình Extract -> Transform -> Load xuất Parquet phân vùng vào Curated Zone.
+2. **Kỹ năng tối ưu Big Data:** Hiểu tác hại của Small Files, biết áp dụng Glue Job Bookmarks và kiểm soát số lượng tệp đầu ra.
+3. **Lập trình PySpark cơ bản:** Tự tin đọc hiểu và triển khai các phép biến đổi DataFrame phổ biến bằng PySpark.

@@ -6,33 +6,28 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-### Week 7 Objectives:
+### Week 7 Objectives (16/11/2026 - 20/11/2026 | Status: Completed):
 
-* Master serverless **Batch ETL Processing** architectures using **AWS Glue ETL**.
-* Understand how AWS Glue abstracts and manages **Apache Spark** via **DPUs (Data Processing Units)**.
-* Contrast the AWS-native **DynamicFrame** construct with the standard **Apache Spark DataFrame**.
-* Overcome the classic Big Data challenge: **Small Files Problem** on Amazon S3 using `.coalesce()` and `.repartition()`.
-* Learn incremental pipeline processing using **AWS Glue Job Bookmarks**.
-* Explore modern Lakehouse open table standards: **Apache Iceberg** integration with AWS Glue.
-* Set up a local **PySpark** environment on a personal machine to write and debug ETL jobs without cloud infrastructure expenses.
+* Master serverless **Batch ETL Processing** using **AWS Glue ETL** and distributed **Apache Spark**.
+* Understand **DPU (Data Processing Unit)** sizing and differentiate **AWS Glue DynamicFrames** from **Apache Spark DataFrames**.
+* Resolve the **Small Files Problem** on Amazon S3 via `.coalesce()`, `.repartition()`, and implement incremental loads with **Glue Job Bookmarks**.
+* Explore **Apache Iceberg** open table format on AWS Glue and practice local **PySpark** scripting.
+* Attend **AWS AI Community Day 2026** (Wednesday, 18/11/2026) for career insights from CTO Nguyen Hoang Hai and student networking.
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### Weekly Learning & Activity Schedule (Mon - Wed - Fri):
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Study Tools |
+| Day | Focus Area | Detailed Study Content & Activities | Resources & Outcomes |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **AWS Glue ETL & DPU Mechanics** | • **Serverless Spark Runtime:** Fully managed Spark execution with automated warmup and autoscaling.<br>• **DPU (Data Processing Unit):** Compute sizing abstraction where 1 DPU = 4 vCPUs and 16 GB memory.<br>• **Worker Types:** G.1X (1 DPU), G.2X (2 DPUs for memory-intensive/ML workloads), G.4X / G.8X, Standard (legacy).<br>• **Billing Model:** Charged per DPU-hour billed down to the exact second. | • [AWS Glue ETL Architecture](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl.html)<br>• [AWS Glue Worker Types Guide](https://docs.aws.amazon.com/glue/latest/dg/add-job.html#worker-types) |
-| **Sat** | **Spark DataFrames vs Glue DynamicFrames** | • **Spark DataFrame:** Requires strict, predefined schema contracts; crashes when encountering schema anomalies.<br>• **Glue DynamicFrame:** Schema-flexible construct handling ambiguous types (DynamicRecord).<br>• **Native Transforms:** `ResolveChoice` (resolving divergent data types), `DropNullFields`, `ApplyMapping` (declarative type casting and column renaming). | • [Working with DynamicFrames](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html)<br>• Interoperability: `toDF()` and `fromDF()` methods |
-| **Mon** | **Incremental Loading with Job Bookmarks** | • **Job Bookmarks Explained:** State-tracking mechanism enabling Glue to remember S3 files processed in prior executions.<br>• **Configuration States:** *Enable* (processes only newly uploaded files), *Disable* (re-reads entire directory), *Pause* (freezes bookmark state).<br>• **Practical Value:** Constructing daily incremental batch loaders without duplicate ingestion or manual tracking tables. | • [Tracking Processed Data with Bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)<br>• Requirements for bookmark tracking on S3 object keys |
-| **Tue** | **Small Files Problem & Partition Sizing** | • **The Small Files Challenge:** Ingestion generating thousands of tiny kilobyte-sized files on S3, causing severe I/O degradation during Spark and Athena reads.<br>• **Remediation Techniques:**<br>&emsp; + Using `.coalesce(n)` or `.repartition(n)` prior to writing.<br>&emsp; + Applying `groupFiles: "inPartition"` in Glue to merge small files into optimal reader partitions.<br>• **Writing Curated Data:** Exporting Snappy-compressed Parquet with logical partition columns. | • [Mitigating Small Files on AWS Glue](https://aws.amazon.com/blogs/big-data/load-data-into-amazon-s3-using-aws-glue-and-mitigate-the-small-file-problem/)<br>• [Spark Coalesce vs Repartition Deep Dive](https://spark.apache.org/docs/latest/api/python/) |
-| **Wed** | **Local PySpark Practice (No Cloud Account)** | • **Local Setup:** Installing Java JDK 11/17 and PySpark via `pip install pyspark`.<br>• **Hands-on Scripting:**<br>&emsp; + Initializing `SparkSession.builder.appName("LocalETL").getOrCreate()`.<br>&emsp; + Reading raw CSV, dropping null records, formatting timestamps, and computing aggregations.<br>&emsp; + Writing partitioned output to local disk: `.write.partitionBy("year").parquet(...)`. | • [PySpark Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)<br>• Hands-on: Building an end-to-end local PySpark ETL script |
-| **Thu** | **Modern Lakehouse: Apache Iceberg & Synthesis** | • **Apache Iceberg Overview:** High-performance open table format enabling database ACID guarantees, time-travel audits, and in-place schema evolution on S3.<br>• **AWS Integration:** Native Iceberg read/write support across Glue, Athena, and EMR.<br>• Synthesize best practices for optimizing AWS Glue ETL runtimes and memory allocations. | • [Using Apache Iceberg with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html) |
+| **Mon**<br>(16/11) | **AWS Glue ETL Architecture, DPUs & DynamicFrames** | • **Glue ETL & DPU Sizing:** Serverless Spark execution; 1 DPU = 4 vCPUs + 16 GB RAM; Worker types (`G.1X`, `G.2X`, `G.4X`); per-second DPU-hour billing.<br>• **DataFrame vs DynamicFrame:** Strict schemas versus schema-flexible `DynamicRecord`; built-in transforms (`ResolveChoice`, `DropNullFields`, `ApplyMapping`) and interoperability via `toDF()` / `fromDF()`. | • [AWS Glue ETL Architecture](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl.html)<br>• [Working with DynamicFrames](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html) |
+| **Wed**<br>(18/11) | **Glue Bookmarks, Small Files & AWS AI Community Day** | • **Job Bookmarks & Small Files Mitigation:** State tracking (*Enable / Disable / Pause*) for incremental S3 extraction; consolidating small files via `.coalesce()`, `.repartition()`, and `groupFiles: "inPartition"`.<br>• **AWS AI Community Day 2026 (18/11/2026):** Attended CTO Nguyen Hoang Hai's career trends keynote, networked with delegates from 4 HCMC universities (HCMUTE, UEH, SGU, HUFLIT), and won AWS swag in community trivia. | • [AWS Glue Job Bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)<br>• [Handling Small Files on AWS Glue](https://aws.amazon.com/blogs/big-data/load-data-into-amazon-s3-using-aws-glue-and-mitigate-the-small-file-problem/)<br>• Event 2 Summary Report |
+| **Fri**<br>(20/11) | **Local PySpark Lab & Apache Iceberg Lakehouse** | • **Hands-on Local PySpark:** Configure Java JDK & `pip install pyspark`; write a local ETL job initializing `SparkSession`, cleansing raw CSV, computing revenue metrics, and saving partitioned Parquet (`.write.partitionBy("year").parquet(...)`).<br>• **Modern Lakehouse with Apache Iceberg:** Explore ACID transactions, Time Travel, and Schema Evolution on S3; compile a Glue ETL performance checklist. | • [PySpark Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html)<br>• [Apache Iceberg with AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html) |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Outcomes & Competencies Achieved:
 
-1. **ETL Pipeline Fluency:** Master the sequential progression: Extract (from S3/Databases) -> Transform (cleaning, casting, aggregations) -> Load (partitioned Parquet into Curated Zone).
-2. **Big Data Problem Solving:** Understand the performance penalties of small files and know how to calibrate output file counts.
-3. **PySpark Coding Skills:** Confidently write idiomatic PySpark code for scalable data transformation.
+1. **End-to-End Batch ETL Mastery:** Execute Extract -> Transform -> Load workflows writing partitioned Parquet into Curated Zones.
+2. **Big Data Tuning:** Mitigate small-file bottlenecks and implement zero-duplication incremental loading with Glue Job Bookmarks.
+3. **PySpark Proficiency:** Author and debug common Spark DataFrame transformations locally.

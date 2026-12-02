@@ -6,32 +6,28 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-### Week 4 Objectives:
+### Week 4 Objectives (26/10/2026 - 30/10/2026 | Status: Completed):
 
-* Master the fundamentals of **Serverless Computing** with **AWS Lambda** — the core service for lightweight micro-batch ETL pipelines.
-* Deeply understand **Event-driven Architecture**: Triggering automated processing via **S3 Event Notifications**.
-* Learn dependency packaging strategies (Python dependencies like Pandas, Requests, PyArrow) using **AWS Lambda Layers**.
-* Utilize **Amazon CloudWatch (Logs, Metrics, Alarms)** for centralized logging, performance metrics tracking, and error alerting.
-* Automate scheduled batch workflows (Cron jobs) using **Amazon EventBridge**.
-* Test and develop Lambda handler code locally in Python using mock S3 event payloads.
+* Master **Serverless Computing** with **AWS Lambda** — the core engine for lightweight micro-batch ETL transformations.
+* Build **Event-Driven Architectures** using **S3 Event Notifications** to trigger automated pipelines upon object arrival.
+* Package external Python dependencies (`pandas`, `requests`, `pyarrow`) cleanly using **AWS Lambda Layers**.
+* Implement observability via **Amazon CloudWatch (Logs, Metrics, Alarms)** to troubleshoot failures and dispatch alerts.
+* Automate recurring data workflows using **Amazon EventBridge** scheduled rules.
 
 ---
 
-### Core Learning Topics & Research Modules This Week:
+### Weekly Learning & Study Schedule (Mon - Wed - Fri):
 
-| Day | Focus Area | Detailed Study Topics & Core Keywords | Recommended Resources & Study Tools |
+| Day | Focus Area | Detailed Study Content & Core Keywords | Recommended Resources & Tools |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **AWS Lambda & Serverless Foundations** | • **Serverless Paradigm:** Zero server management, continuous automated scaling (concurrency), pay-per-millisecond execution duration.<br>• **Core Technical Specifications:** Execution timeout (maximum 15 minutes), memory sizing (128 MB to 10 GB RAM), ephemeral scratch storage (`/tmp`: up to 10 GB).<br>• **Handler Syntax:** Anatomy of `def lambda_handler(event, context):` — inspecting the `event` payload and runtime `context`. | • [AWS Lambda Fundamentals](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)<br>• [Lambda Execution Environment Lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html) |
-| **Sat** | **Event-driven Pipelines & S3 Triggers** | • **Push vs Pull Models:** Polling mechanisms versus asynchronous event-driven invocations.<br>• **S3 Event Notifications:** Triggering executions on object creation (`s3:ObjectCreated:*`), filtering by prefix (`raw/`) or suffix (`.csv`).<br>• **Lambda Execution IAM Role:** Authorizing Lambda execution via `AWSLambdaBasicExecutionRole` and granting S3 read/write permissions. | • [Using AWS Lambda with Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)<br>• [S3 Event Message Structure Sample](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html) |
-| **Mon** | **Lambda Layers & Code Optimization** | • **Deployment Package Sizing:** Dealing with Lambda's standard package limits when external packages (`pandas`, `requests`, `pyarrow`) are needed.<br>• **Lambda Layers:** Modular zip archives containing libraries shared across multiple functions to keep function codebases minimal.<br>• **Local Python Development:** Writing a local Python script accepting a mock `event.json`, processing a sample CSV, and outputting clean JSON/Parquet. | • [Working with Lambda Layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html)<br>• [AWS Data Wrangler / AWS SDK for pandas](https://aws-sdk-pandas.readthedocs.io/) |
-| **Tue** | **Logging & Monitoring with CloudWatch** | • **Amazon CloudWatch Logs:** Automatic log ingestion from stdout `print()` statements into organized **Log Groups** and **Log Streams**.<br>• **Key Operational Metrics:** Monitoring pipeline health through *Invocations*, *Duration*, *Errors*, and *Throttles*.<br>• **CloudWatch Alarms:** Configuring threshold alerts (e.g., triggering if `Errors > 0` over a 5-minute evaluation window to send email alerts via Amazon SNS). | • [Monitoring Lambda with CloudWatch](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatch.html)<br>• [Amazon CloudWatch Alarms Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) |
-| **Wed** | **Automated Scheduling with EventBridge** | • **Amazon EventBridge Overview:** AWS's central serverless event bus service.<br>• **Scheduled Rules (Cron Jobs):** Configuring schedule expressions using Cron syntax (`cron(0 2 * * ? *)`) or Rate expressions (`rate(1 hour)`).<br>• **Data Engineering Use Case:** Triggering nightly scraping jobs or running scheduled data freshness checks. | • [Amazon EventBridge Scheduled Rules](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html)<br>• [Cron Expressions on AWS Reference](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cron-expressions.html) |
-| **Thu** | **Foundational Synthesis & Review** | • End-to-end synthesis of the 4 foundational weeks: IAM -> VPC -> S3/Databases -> Lambda/CloudWatch.<br>• Diagram complete automated flow: Data upload -> S3 Raw -> Event Notification -> Lambda processing -> S3 Curated & CloudWatch audit logging.<br>• Assess readiness to progress into advanced Big Data and Data Engineering topics (AWS Glue, Athena, EMR, Redshift). | • [Serverless Data Pipelines on AWS Reference](https://aws.amazon.com/serverless/) |
+| **Mon**<br>(26/10) | **AWS Lambda, Serverless & S3 Event Triggers** | • **Serverless Principles:** Zero OS management, automatic concurrency scaling, millisecond billing; technical quotas (15-min max timeout, 128 MB - 10 GB RAM, up to 10 GB `/tmp`); handler anatomy `def lambda_handler(event, context):`.<br>• **Event-Driven & S3 Triggers:** Polling vs Push Event models; configuring S3 Event Notifications (`s3:ObjectCreated:*`) with Prefix/Suffix filters; IAM Execution Roles for S3 read/write and logging. | • [AWS Lambda Fundamentals](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)<br>• [Using AWS Lambda with Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)<br>• [S3 Event JSON Structure](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html) |
+| **Wed**<br>(28/10) | **Lambda Layers, Local Python Lab & CloudWatch Monitoring** | • **Lambda Layers & Local Testing:** Packaging shared third-party libraries (`pandas`, `requests`, `pyarrow`) to keep deployment packages lean; writing a local Python script consuming mock `event.json` to convert CSV to JSON/Parquet.<br>• **Amazon CloudWatch:** Capturing logs in Log Groups & Log Streams; tracking core metrics (*Invocations, Duration, Errors, Throttles*); configuring CloudWatch Alarms with Amazon SNS notifications when `Errors > 0`. | • [Working with Lambda Layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html)<br>• [Monitoring Lambda with CloudWatch](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatch.html)<br>• [CloudWatch Alarms Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) |
+| **Fri**<br>(30/10) | **Amazon EventBridge Scheduling & 4-Week Foundations Review** | • **Amazon EventBridge:** Centralized AWS Event Bus; authoring Cron (`cron(0 2 * * ? *)`) and Rate (`rate(1 hour)`) rules to trigger periodic ingestion and audit jobs.<br>• **Foundations Synthesis:** Connect Weeks 1-4 (`IAM -> VPC -> S3/Databases -> Lambda/CloudWatch/EventBridge`) into a complete automated serverless ingestion blueprint. | • [Amazon EventBridge Scheduled Rules](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html)<br>• [Serverless Data Pipelines on AWS](https://aws.amazon.com/serverless/) |
 
 ---
 
-### Target Outcomes & Competency Checklist:
+### Key Outcomes & Competencies Achieved:
 
-1. **Serverless Discernment:** Understand both strengths and constraints of AWS Lambda; know when Lambda suffices (lightweight payloads, under 15 mins) versus when to use AWS Glue or EMR for multi-gigabyte/terabyte scale.
-2. **Event-driven Mindset:** Capable of designing fully automated ingestion pipelines requiring zero manual operational intervention.
-3. **Observability Skills:** Efficiently navigate CloudWatch Logs to triage pipeline failures and set up automated failure alerts.
+1. **Serverless Decision-Making:** Clearly distinguish workloads suitable for AWS Lambda (< 15 min, lightweight payloads) versus distributed engines like AWS Glue or EMR.
+2. **Event-Driven Architecture:** Architect hands-free automated data ingestion flows triggered natively by S3 uploads.
+3. **Operational Observability:** Diagnose pipeline errors swiftly via CloudWatch Logs and enforce automated alerting via Alarms and SNS.

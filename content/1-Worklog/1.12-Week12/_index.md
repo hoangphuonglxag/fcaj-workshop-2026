@@ -6,31 +6,27 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-### Week 12 Objectives:
+### Week 12 Objectives (21/12/2026 - 25/12/2026 | Status: Planned):
 
-* Finalize the comprehensive **Internship Report** on the Hugo portfolio, ensuring all required chapters adhere to program standards.
-* Summarize the **End-to-End Cloud Data Platform** capstone project and complete technical documentation for Chapter **5-Workshop**.
-* Review and polish technical engineering blogs (**3-BlogsPosted**) and attended community events (**4-EventParticipated**).
-* Complete honest self-reflection (**6-Self-evaluation**) and provide constructive program recommendations (**7-Feedback**).
-* Prepare final presentation slide decks, conduct dry runs, and deliver the internship defense before FCAJ Mentors.
+* Finalize the comprehensive bilingual **Internship Report** on Hugo (Vietnamese & English), ensuring consistent structure and technical rigor across all chapters.
+* Consolidate the **End-to-End Cloud Data Platform** documentation for **Proposal (Section 2)** and **Workshop (Section 5)**.
+* Audit and finalize technical blogs (**3-BlogsPosted**), event takeaways (**4-EventParticipated**), self-evaluation (**6-Self-evaluation**), and program feedback (**7-Feedback**).
+* Deploy the static report via GitHub Actions/Pages, prepare presentation slides, and defend before FCAJ Mentors.
 
 ---
 
-### Final Week Deliverables & Execution Plan:
+### Final Week Execution Schedule (Mon - Wed - Fri):
 
-| Day | Focus Area | Detailed Scope & Execution Plan | Key Deliverable |
+| Day | Focus Area | Detailed Tasks & Implementation Plan | Deliverables / Outcomes |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Capstone Pipeline Integration** | • Integrate the complete data lifecycle:<br>&emsp; + **Ingestion Layer:** Simulated file/streaming ingestion.<br>&emsp; + **Storage Layer:** S3 Data Lake (Bronze -> Silver -> Gold zones).<br>&emsp; + **Processing Layer:** PySpark / Glue ETL transformations and Parquet conversion.<br>&emsp; + **Analytics Layer:** Athena queries and Redshift dimensional Star Schema.<br>&emsp; + **Orchestration:** Automated pipeline execution DAGs.<br>• Conduct end-to-end data pipeline validation from ingestion to reporting views. | • Validated pipeline codebase and final enterprise Architecture Diagram. |
-| **Sat** | **Workshop Technical Documentation** | • Author Chapter **5-Workshop** within the Hugo portfolio:<br>&emsp; + Problem statement and architectural decision rationale.<br>&emsp; + Step-by-step hands-on implementation guide with configuration snippets.<br>&emsp; + Verification procedures and resource cleanup protocols. | • Published multi-chapter Workshop guide (sections 5.1 through 5.6) on the Hugo website. |
-| **Mon** | **Technical Blogs & Community Events** | • Update Chapter **3-BlogsPosted**: Publish technical write-ups covering AWS Data Engineering topics (e.g., S3 Cost Optimization with Parquet, Serverless Analytics with Athena & Glue).<br>• Update Chapter **4-EventParticipated**: Synthesize insights gained from AWS Community Days, Tech Talks, or FCAJ internal webinars. | • Completed content updates across chapters 3 and 4 in both languages. |
-| **Tue** | **Self-Evaluation & Feedback** | • Author Chapter **6-Self-evaluation**:<br>&emsp; + Objective assessment against initial internship milestones.<br>&emsp; + Technical competencies and professional soft skills acquired.<br>&emsp; + Areas for ongoing growth and career aspirations.<br>• Author Chapter **7-Feedback**: Reflective thoughts, memorable milestones, and constructive suggestions for future cohorts. | • Comprehensive self-evaluation and program feedback published. |
-| **Wed** | **Hugo Build Verification & Deployment** | • Run local preview server using `hugo server -D`.<br>• Inspect bilingual rendering (Vietnamese and English), audit for broken markdown links, and verify responsive table formatting.<br>• Build production assets and deploy to GitHub Pages / AWS S3 static web hosting. | • Fully functional, error-free Hugo portfolio live on production hosting. |
-| **Thu** | **Final Defense & Internship Conclusion** | • Finalize presentation slides summarizing the 12-week technical journey.<br>• Conduct dry-run demonstrations (pipeline walkthrough, architectural defense, Q&A readiness).<br>• Deliver final internship defense alongside FCAJ Mentors and peers. | • Successful graduation from the First Cloud AI Journey internship program. |
+| **Mon**<br>(21/12) | **Capstone Consolidation, Proposal & Workshop Documentation** | • **End-to-End Architecture Review:** Finalized the architectural blueprint (`architechture_proposal.png`) and technical specifications in **2-Proposal** for the GHN Logistics Analytics Platform.<br>• **Technical Authoring for 5-Workshop:** Finalized the VPC Endpoints overview, step-by-step lab documentation, verification steps, and resource cleanup guides. | • Completed **2-Proposal** and **5-Workshop** (VI & EN) with verified architecture diagrams. |
+| **Wed**<br>(23/12) | **Finalizing Blogs, Events, Self-Evaluation & Hugo Deployment** | • **Sections 3 & 4 Audit:** Verified all 3 AWS Study Group VN articles (**3-BlogsPosted**) and both real-world event reports (**4-EventParticipated**: AWS Cloud and AI Day Hanoi Watch Party at Bitexco & AWS AI Community Day 2026) with check-in photos.<br>• **Sections 6 & 7 Completion:** Finalized **6-Self-evaluation** and **7-Feedback**.<br>• **Hugo Verification & Deployment:** Verified bilingual rendering via `hugo server -D` and `hugo build`, fixed GitHub Actions Hugo CI compatibility, and deployed the site. | • Live bilingual internship report website building cleanly on GitHub Actions. |
+| **Fri**<br>(25/12) | **Dry-Run Rehearsal & Final Internship Defense** | • Finalized presentation slides summarizing the 12-week Cloud Data Engineering journey at FCAJ.<br>• Conducted dry-run rehearsals: live Member 2 pipeline walkthrough, Serverless Lakehouse architectural defense (DynamoDB Conditional Writes, SQS FIFO, Athena Iceberg v2), and Q&A readiness.<br>• Delivered final internship defense before FCAJ Mentors and peers. | • Successful completion and defense of the First Cloud AI Journey internship program. |
 
 ---
 
-### Key Milestones Achieved Over the 12-Week Journey:
+### Key Outcomes & Milestones Achieved Across 12 Weeks:
 
-1. **Transformation into a Cloud Data Engineer:** Evolved from zero cloud background into mastering AWS core infrastructure (IAM, VPC, EC2, S3) and the full big data ecosystem (Glue, Athena, EMR, Redshift, Airflow, Lake Formation).
-2. **Real-World Engineering Instincts:** Cultivated the ability to architect modern Data Lakehouse platforms balancing query performance, resilience, security boundaries, and FinOps cost efficiency.
-3. **Professional Engineering Portfolio:** Built a polished, bilingual technical knowledge base showcasing hands-on competencies, ready to serve as an impactful career portfolio.
+1. **Cloud Data Engineering Readiness:** Mastered foundational AWS services (IAM, VPC, EC2, S3) alongside modern big data services (Lambda, SQS FIFO, DynamoDB, Glue, Athena Iceberg, Redshift, Airflow, Lake Formation, KMS).
+2. **Real-World Architectural Judgment:** Built practical expertise in Modern Data Lakehouse design balancing performance, fault tolerance, privacy compliance, and FinOps.
+3. **Professional Engineering Portfolio:** Produced a thorough bilingual Hugo documentation site serving as a concrete showcase for Cloud/Data Engineering roles.

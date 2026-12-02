@@ -6,30 +6,27 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-### Week 6 Objectives:
+### Week 6 Objectives (09/11/2026 - 13/11/2026 | Status: Completed):
 
-* Explore real-time streaming data ingestion concepts using the **Amazon Kinesis** ecosystem.
-* Differentiate between **Kinesis Data Streams (KDS)** (customizable low-latency sharded streams) and **Kinesis Data Firehose (KDF)** (managed serverless delivery to S3/Redshift).
-* Workshop Team Alignment: Approved the **GHN Logistics Analytics Platform Proposal**, reviewed architecture specifications, and took ownership of **Member 2 (Serving & State Machine Engineer)**.
-* Attended the **AWS AI Community Day** event: Networked with IT students from HUFLIT and engaged with the broader AWS developer community.
+* Understand **Real-Time Streaming Data Ingestion** concepts and the **Amazon Kinesis** ecosystem.
+* Distinguish architectural use cases between **Amazon Kinesis Data Streams (KDS)** and **Amazon Data Firehose (KDF)**.
+* Master core streaming mechanics: **Shards, Partition Keys, Sequence Numbers, Buffering Hints**, and retention windows.
+* Compare AWS event ingestion patterns (**Amazon SQS FIFO vs Amazon Kinesis**) to make sound architectural trade-offs.
 
 ---
 
-### Tasks Completed This Week:
+### Weekly Learning & Study Schedule (Mon - Wed - Fri):
 
-| Day | Focus Area | Task Scope & Execution Plan | Key Deliverable |
+| Day | Focus Area | Detailed Study Content & Core Keywords | Recommended Resources & Tools |
 | :---: | :--- | :--- | :--- |
-| **Fri** | **Team Meeting & Proposal Alignment** | • Convened team meeting: Approved **GHN Logistics Analytics Platform** proposal.<br>• Reviewed 5 independent domains: Formally assigned role of **Member 2 (Serving & State Machine)**.<br>• Studied Architecture v5.0 and data contract specifications. | • Team responsibility matrix and `docs/TEAM_TIMELINE.md`. |
-| **Sat** | **Introduction to Amazon Kinesis** | • **Streaming Fundamentals:** High-velocity, continuous data streams (IoT, clickstreams, logs).<br>• **Kinesis Data Streams (KDS):** Shard capacity mechanics, On-demand vs Provisioned modes.<br>• **Kinesis Data Firehose (KDF):** Serverless loading, automated format conversion (JSON to Parquet) into S3. | • Technical notes comparing KDS vs KDF. |
-| **Mon** | **Member 2 Module: Data Modeling** | • Defined DynamoDB Orders table schema: Primary key `pk=ORDER#{code}`, `sk={created_date}`, terminal flag `is_terminal`, and attempt counter `delivery_attempt`.<br>• Implemented `src/lambda/processor/transformer.py`: Classified 7 terminal states, cast numbers to `Decimal`. | • Completed `transformer.py` codebase. |
-| **Tue** | **State Machine & Conditional Writes** | • Implemented DynamoDB `ConditionExpression` in `ddb_writer.py` comparing `phase_rank` and `delivery_attempt`.<br>• Permitted retry loops (e.g., attempt 2 `delivering` successfully supersedes attempt 1 `delivery_fail`). | • `ddb_writer.py` implementation with two-level state machine. |
-| **Wed** | **AWS AI Community Day Attendance** | • Participated in **AWS AI Community Day**: Explored keynote sessions covering Generative AI and modern cloud architectures.<br>• Networked with fellow software engineering students from **HUFLIT**.<br>• Won official community swag (an AWS insulated water bottle and canvas tote bag). | • Broadened industry connections and compiled event takeaways. |
-| **Thu** | **Weekly Synthesis & Review** | • Verified milestone progress: Successfully closed data modeling and foundational streaming knowledge.<br>• Prepared for advanced distributed processing modules. | • Completed Week 6 technical notes. |
+| **Mon**<br>(09/11) | **Streaming Fundamentals & Amazon Kinesis Data Streams (KDS)** | • **Streaming vs Batch:** Handling continuous real-time event feeds (IoT telemetry, clickstreams, application logs, order events).<br>• **KDS Architecture:** **Shards** (1 MB/s or 1,000 records/sec write; 2 MB/s read per shard); using **Partition Keys** to prevent hot shards; **On-Demand** vs **Provisioned** capacity modes; retention from 24 hours up to 365 days. | • [Amazon Kinesis Data Streams Guide](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)<br>• [KDS Capacity Modes](https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html) |
+| **Wed**<br>(11/11) | **Amazon Data Firehose (KDF) & Near Real-Time Delivery** | • **Firehose Overview:** Fully managed serverless delivery stream (near real-time, minimum 60-second buffer) requiring zero shard management.<br>• **Key Capabilities:** Configuring **Buffer Size** and **Buffer Interval**; inline AWS Lambda transformations; automatic JSON-to-**Parquet/ORC** format conversion via AWS Glue Data Catalog before writing directly to Amazon S3 or Redshift. | • [Amazon Data Firehose Developer Guide](https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html)<br>• [Record Format Conversion in Firehose](https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html) |
+| **Fri**<br>(13/11) | **Ingestion Decision Matrix (SQS FIFO vs Kinesis) & Week 6 Review** | • **Architectural Comparison:** Evaluating **Amazon SQS FIFO** (strict per-`MessageGroupId` ordering and decoupled point-to-point processing) versus **Kinesis Data Streams** (fan-out to multiple independent consumers with replay) and **Data Firehose** (direct S3 Data Lake delivery).<br>• **Synthesis:** Consolidate AWS streaming reference diagrams and prepare for distributed Spark and Glue ETL in Week 7. | • [Choosing AWS Messaging Services](https://aws.amazon.com/blogs/compute/choosing-between-messaging-services-for-serverless-applications/)<br>• Personal KDS vs KDF vs SQS FIFO comparison notes |
 
 ---
 
-### Key Competencies Achieved:
+### Key Outcomes & Competencies Achieved:
 
-1. **Streaming Ingestion Fundamentals:** Clear understanding of when to leverage Amazon Kinesis and contrasting KDS vs KDF in real-time pipelines.
-2. **Contract-Driven Teamwork:** Smooth collaboration with Tech Lead using decoupled mock contracts, kicking off Member 2 on schedule.
-3. **Active Community Engagement:** Networked with peers from HUFLIT and gathered practical industry insights on cloud AI trends.
+1. **Streaming Ingestion Fundamentals:** Understand shards, partition keys, throughput sizing, and buffering trade-offs in Amazon Kinesis.
+2. **KDS vs KDF Clarity:** Identify when custom millisecond consumers require KDS versus when serverless S3 delivery fits Firehose.
+3. **Messaging Pattern Selection:** Confidently select between SQS FIFO and Kinesis based on ordering, replay, and cost requirements.
