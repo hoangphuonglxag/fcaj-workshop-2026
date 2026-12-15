@@ -1,6 +1,6 @@
-baseURL = "https://workshop-sample.awsfcaj.com/"
-relativeURLs = false
-canonifyURLs = false
+baseURL = "https://hoangphuonglxag.github.io/fcaj-workshop-2026/"
+relativeURLs = true
+canonifyURLs = true
 defaultContentLanguage = "en"
 buildFuture = true
 

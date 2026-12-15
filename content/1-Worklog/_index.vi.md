@@ -1,6 +1,6 @@
 ---
 title: "Nhật ký công việc"
-date: 2026-12-02
+date: 2026-12-04
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 Trang này tổng hợp nhật ký công việc (Worklog) theo từng tuần trong suốt quá trình tham gia chương trình **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** với định hướng chuyên sâu **Cloud Data Engineer** (lịch học và thực hành AWS cố định vào **Thứ 2 - Thứ 4 - Thứ 6** hằng tuần).
 
-> **Trạng thái cập nhật hiện tại (02/12/2026):** Đã hoàn thành **Tuần 1 đến Tuần 8**, đang thực hiện **Tuần 9 (30/11/2026 - 04/12/2026)**; **Tuần 10 đến Tuần 12** là kế hoạch triển khai dự kiến đến hết kỳ thực tập (31/12/2026).
+> **Trạng thái cập nhật hiện tại (04/12/2026):** Đã hoàn thành **Tuần 1 đến Tuần 9** (bao gồm bài lab *AWS Lake Formation Blueprints* ngày 02/12 và khóa học *Building a Data Warehouse Solution* ngày 04/12 — xem **[Thư mục Chứng nhận AWS Skill Builder trên Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Tuần 10 đến Tuần 12** là kế hoạch triển khai dự kiến đến hết kỳ thực tập (31/12/2026).
 
 ### Lộ trình thực tập 12 tuần:
 
@@ -36,8 +36,8 @@ Trang này tổng hợp nhật ký công việc (Worklog) theo từng tuần tro
 * **[Tuần 8 (23/11 - 27/11/2026) - Đã hoàn thành: Kho dữ liệu hiện đại (Amazon Redshift) & Chuẩn hóa Tài liệu Báo cáo](1.8-week8/)**
   * Thiết kế Star Schema, tối ưu Distribution/Sort Keys trên Amazon Redshift; đồng thời hoàn thiện tài liệu Proposal, sơ đồ kiến trúc GHN, Blogs, Events và triển khai website báo cáo lên GitHub Pages (27/11/2026).
 
-* **[Tuần 9 (30/11 - 04/12/2026) - Đang thực hiện: Điều phối luồng dữ liệu (Airflow) & Khởi động Workshop Nhóm](1.9-week9/)**
-  * Học Apache Airflow (Amazon MWAA), thực hành Airflow Docker cục bộ, chuẩn hóa Worklog theo lịch Thứ 2 - 4 - 6 (02/12/2026) và khởi động triển khai dự án Workshop nhóm.
+* **[Tuần 9 (30/11 - 04/12/2026) - Đã hoàn thành: Điều phối Airflow, Lab Lake Formation Blueprints & Khóa học Data Warehouse](1.9-week9/)**
+  * Học Apache Airflow (Amazon MWAA), hoàn thành lab **Automate Data Lake Creation using AWS Lake Formation Blueprints** (02/12), hoàn thành khóa học **Building a Data Warehouse Solution** (Redshift Advisor, Streaming Ingestion, QuickSight SPICE, so sánh hệ sinh thái OLAP/Streaming ngày 04/12) và chốt Contract Workshop nhóm.
 
 * **[Tuần 10 (07/12 - 11/12/2026) - Kế hoạch dự kiến: Triển khai Workshop Nhóm & Quản trị dữ liệu (AWS Lake Formation)](1.10-week10/)**
   * Tập trung phát triển module Member 2 trong bài Workshop nhóm; học và áp dụng phân quyền tập trung với AWS Lake Formation.

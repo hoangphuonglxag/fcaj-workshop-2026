@@ -26,7 +26,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 01/10/2026 to 31/12/2026
 
-![Profile Picture](/images/avatar.png)
+<img src="/images/avatar.png" alt="Profile Picture of Dinh Hoang Phuong" style="width: 320px; max-width: 100%; height: auto; border-radius: 8px;">
 
 ### Report Content
 

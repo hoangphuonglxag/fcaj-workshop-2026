@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 1/10/2026 đến ngày 31/12/2026
 
-![Ảnh đại diện của bạn](/images/avatar.png)
+<img src="/images/avatar.png" alt="Ảnh đại diện của Đinh Hoàng Phương" style="width: 320px; max-width: 100%; height: auto; border-radius: 8px;">
 
 
 

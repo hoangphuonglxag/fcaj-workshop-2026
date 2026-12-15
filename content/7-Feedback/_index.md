@@ -26,7 +26,7 @@ Throughout the internship, I acquired significant technical and professional pro
 The organizational culture is highly constructive: team members demonstrate mutual respect, approach work with dedication, and maintain an energetic, positive atmosphere. During high-priority project delivery phases, everyone collaborates seamlessly regardless of role or hierarchy. This inclusive environment fostered a strong sense of belonging throughout the program.
 
 **6. Internship Policies / Benefits**  
-The program provides an internship stipend and accommodates flexible working arrangements when academic commitments require it. Furthermore, access to internal technical workshops and AWS training sessions represents a substantial benefit.
+The company provides a dedicated workspace for interns and offers flexible working arrangements to accommodate their academic commitments when necessary. Additionally, the opportunity to participate in internal knowledge-sharing sessions is a valuable benefit.
 
 ---
 
@@ -39,7 +39,7 @@ The program provides an internship stipend and accommodates flexible working arr
   Organizing additional cross-team sharing sessions and social bonding events would foster stronger interdisciplinary collaboration across different intern cohorts.
 
 * **If recommending to a friend, would you suggest they intern here? Why or why not?**  
-  Without hesitation, yes. FCAJ offers a structured, practical, and highly supportive learning environment that bridges academic knowledge with high-standard cloud engineering practices.
+  Absolutely. I would highly recommend the FCAJ internship program to my friends because it provides valuable opportunities to gain practical work experience, develop professional workplace skills, and interact and exchange knowledge with others. It also offers a supportive environment where interns can learn, grow together, and build a strong foundation for their future careers.
 
 ---
 

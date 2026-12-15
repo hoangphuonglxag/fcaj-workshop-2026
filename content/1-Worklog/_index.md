@@ -1,6 +1,6 @@
 ---
 title: "Worklog"
-date: 2026-12-02
+date: 2026-12-04
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 This section tracks the weekly worklog throughout the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** program focusing on **Cloud Data Engineering** (following a consistent **Monday - Wednesday - Friday** AWS study and lab schedule).
 
-> **Current Status (02/12/2026):** Completed **Weeks 1 through 8**, currently executing **Week 9 (30/11/2026 - 04/12/2026)**; **Weeks 10 through 12** outline the planned schedule through the end of the internship (31/12/2026).
+> **Current Status (04/12/2026):** Completed **Weeks 1 through 9** (including the *AWS Lake Formation Blueprints* lab on 02/12 and *Building a Data Warehouse Solution* course on 04/12 — view **[AWS Skill Builder Certificates Folder on Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Weeks 10 through 12** outline the planned schedule through the end of the internship (31/12/2026).
 
 ### 12-Week Internship Roadmap:
 
@@ -36,8 +36,8 @@ This section tracks the weekly worklog throughout the **Workforce Bootcamp - Fir
 * **[Week 8 (23/11 - 27/11/2026) - Completed: Cloud Data Warehousing (Amazon Redshift) & Report Portal Deployment](1.8-week8/)**
   * Star Schema modeling, Redshift Distribution/Sort Keys; finalized GHN Proposal, architecture diagram, Blogs, Events, and deployed the Hugo report to GitHub Pages (27/11/2026).
 
-* **[Week 9 (30/11 - 04/12/2026) - In Progress: Workflow Orchestration (Airflow) & Team Workshop Kickoff](1.9-week9/)**
-  * Apache Airflow (Amazon MWAA), local Airflow Docker lab, standardizing the 12-week Mon-Wed-Fri Worklog (02/12/2026), and kicking off team Workshop execution.
+* **[Week 9 (30/11 - 04/12/2026) - Completed: Airflow Orchestration, Lake Formation Blueprints Lab & Data Warehouse Course](1.9-week9/)**
+  * Apache Airflow (Amazon MWAA), completed the **Automate Data Lake Creation using AWS Lake Formation Blueprints** lab (02/12), completed the **Building a Data Warehouse Solution** course (Redshift Advisor, Streaming Ingestion, QuickSight SPICE, OLAP/Streaming benchmarks on 04/12), and locked Workshop contracts.
 
 * **[Week 10 (07/12 - 11/12/2026) - Planned: Team Workshop Implementation & Data Governance (AWS Lake Formation)](1.10-week10/)**
   * Core Member 2 module development; studying and applying centralized Table/Column/Row-level governance with AWS Lake Formation.

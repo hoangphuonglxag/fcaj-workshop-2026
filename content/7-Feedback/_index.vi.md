@@ -26,7 +26,7 @@ Trong quá trình thực tập, mình học được nhiều kỹ năng mới nh
 Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
 
 **6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+Công ty có hỗ trợ cung cấp không gian làm việc và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi trao đổi nội bộ là một điểm cộng lớn.
 
 ---
 
@@ -39,7 +39,7 @@ Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về t
   Có thể tăng cường thêm các buổi sinh hoạt chung, giao lưu chuyên đề giữa các nhóm thực tập sinh để mở rộng kết nối và học hỏi chéo các kỹ năng khác nhau.
 
 * **Nếu giới thiệu cho bạn bè, bạn có khuyên họ thực tập ở đây không? Vì sao?**  
-  Chắc chắn có. Chương trình FCAJ đem lại môi trường cọ xát thực tế hiếm có, lộ trình đào tạo bài bản và tạo điều kiện tối đa để sinh viên phát triển tư duy kỹ sư.
+  Chắc chắn có. Tôi rất sẵn lòng giới thiệu chương trình thực tập FCAJ cho bạn bè vì chương trình mang đến nhiều cơ hội quý báu để trải nghiệm môi trường làm việc thực tế, rèn luyện tác phong chuyên nghiệp và giao lưu, trao đổi kiến thức với mọi người. Đây cũng là môi trường hỗ trợ tích cực, nơi các thực tập sinh có thể cùng nhau học hỏi, phát triển và xây dựng nền tảng vững chắc cho sự nghiệp trong tương lai.
 
 ---
 
