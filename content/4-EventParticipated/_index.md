@@ -37,7 +37,7 @@ Below are the key events I attended:
 
 &emsp;**Event Name:** AWS AI Community Day 2026 (Vietnam)
 
-&emsp;**Date:** 18/11/2026
+&emsp;**Date:** 21/11/2026
 
 &emsp;**Location:** Ho Chi Minh City
 

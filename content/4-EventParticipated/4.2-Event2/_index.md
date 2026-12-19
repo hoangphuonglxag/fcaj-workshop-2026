@@ -1,6 +1,6 @@
 ---
 title: "AWS AI Community Day"
-date: 2026-11-18
+date: 2026-11-21
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
@@ -9,7 +9,7 @@ pre: " <b> 4.2. </b> "
 > **Theme:** Career Trends, Opportunities & Challenges in the AI Era (Career Trends & Community Exchange)
 
 * **Event Name:** AWS AI Community Day 2026 (Vietnam)
-* **Date Attended:** Wednesday, 18/11/2026
+* **Date Attended:** Saturday, 21/11/2026
 * **Venue:** Ho Chi Minh City
 * **Organizer:** AWS User Group Vietnam in collaboration with AWS Community Builders
 * **Keynote Speaker:** Chief Technology Officer (CTO) Nguyen Hoang Hai

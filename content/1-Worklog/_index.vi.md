@@ -31,7 +31,7 @@ Trang này tổng hợp nhật ký công việc (Worklog) theo từng tuần tro
   * Tìm hiểu kiến trúc luồng dữ liệu thời gian thực với Amazon Kinesis Data Streams, Amazon Data Firehose và so sánh với SQS FIFO.
 
 * **[Tuần 7 (16/11 - 20/11/2026) - Đã hoàn thành: Xử lý phân tán & Batch ETL (Apache Spark & AWS Glue ETL)](1.7-week7/)**
-  * Học xử lý phân tán Apache Spark, AWS Glue ETL (PySpark), Apache Iceberg và tham dự sự kiện **AWS AI Community Day 2026** (18/11/2026).
+  * Học xử lý phân tán Apache Spark, AWS Glue ETL (PySpark), Apache Iceberg và tham dự sự kiện **AWS AI Community Day 2026** (21/11/2026).
 
 * **[Tuần 8 (23/11 - 27/11/2026) - Đã hoàn thành: Kho dữ liệu hiện đại (Amazon Redshift) & Chuẩn hóa Tài liệu Báo cáo](1.8-week8/)**
   * Thiết kế Star Schema, tối ưu Distribution/Sort Keys trên Amazon Redshift; đồng thời hoàn thiện tài liệu Proposal, sơ đồ kiến trúc GHN, Blogs, Events và triển khai website báo cáo lên GitHub Pages (27/11/2026).

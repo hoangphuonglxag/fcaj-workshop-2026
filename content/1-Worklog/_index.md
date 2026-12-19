@@ -31,7 +31,7 @@ This section tracks the weekly worklog throughout the **Workforce Bootcamp - Fir
   * Real-time streaming ingestion architecture using Amazon Kinesis Data Streams, Amazon Data Firehose, and comparison against SQS FIFO.
 
 * **[Week 7 (16/11 - 20/11/2026) - Completed: Distributed Processing & Batch ETL (Apache Spark & AWS Glue ETL)](1.7-week7/)**
-  * Distributed computing with Apache Spark, Glue ETL (PySpark), Apache Iceberg, and attended **AWS AI Community Day 2026** (18/11/2026).
+  * Distributed computing with Apache Spark, Glue ETL (PySpark), Apache Iceberg, and attended **AWS AI Community Day 2026** (21/11/2026).
 
 * **[Week 8 (23/11 - 27/11/2026) - Completed: Cloud Data Warehousing (Amazon Redshift) & Report Portal Deployment](1.8-week8/)**
   * Star Schema modeling, Redshift Distribution/Sort Keys; finalized GHN Proposal, architecture diagram, Blogs, Events, and deployed the Hugo report to GitHub Pages (27/11/2026).

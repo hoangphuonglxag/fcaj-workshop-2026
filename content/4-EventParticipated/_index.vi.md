@@ -37,7 +37,7 @@ Dưới đây là các sự kiện tiêu biểu mà em đã tham gia:
 
 &emsp;**Tên sự kiện:** AWS AI Community Day 2026 (Vietnam)
 
-&emsp;**Thời gian:** 18/11/2026
+&emsp;**Thời gian:** 21/11/2026
 
 &emsp;**Địa điểm:** TP. Hồ Chí Minh
 
