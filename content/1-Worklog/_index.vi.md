@@ -1,6 +1,6 @@
 ---
 title: "Nhật ký công việc"
-date: 2026-12-04
+date: 2026-12-20
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 Trang này tổng hợp nhật ký công việc (Worklog) theo từng tuần trong suốt quá trình tham gia chương trình **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** với định hướng chuyên sâu **Cloud Data Engineer** (lịch học và thực hành AWS cố định vào **Thứ 2 - Thứ 4 - Thứ 6** hằng tuần).
 
-> **Trạng thái cập nhật hiện tại (04/12/2026):** Đã hoàn thành **Tuần 1 đến Tuần 9** (bao gồm bài lab *AWS Lake Formation Blueprints* ngày 02/12 và khóa học *Building a Data Warehouse Solution* ngày 04/12 — xem **[Thư mục Chứng nhận AWS Skill Builder trên Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Tuần 10 đến Tuần 12** là kế hoạch triển khai dự kiến đến hết kỳ thực tập (31/12/2026).
+> **Trạng thái cập nhật hiện tại (20/12/2026):** Đã hoàn thành **Tuần 1 đến Tuần 11** (đã deploy 5 stacks AWS CDK lên AWS Cloud ngày 17/12, quay hoàn chỉnh video demo, chụp đầy đủ ảnh minh chứng AWS Console, vẽ sơ đồ kiến trúc và sẵn sàng nộp Workshop hạn chót 20/12/2026 — xem **[Thư mục Chứng nhận AWS Skill Builder trên Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Tuần 12** là tuần tổng kết và bảo vệ báo cáo thực tập.
 
 ### Lộ trình thực tập 12 tuần:
 
@@ -39,11 +39,11 @@ Trang này tổng hợp nhật ký công việc (Worklog) theo từng tuần tro
 * **[Tuần 9 (30/11 - 04/12/2026) - Đã hoàn thành: Điều phối Airflow, Lab Lake Formation Blueprints & Khóa học Data Warehouse](1.9-week9/)**
   * Học Apache Airflow (Amazon MWAA), hoàn thành lab **Automate Data Lake Creation using AWS Lake Formation Blueprints** (02/12), hoàn thành khóa học **Building a Data Warehouse Solution** (Redshift Advisor, Streaming Ingestion, QuickSight SPICE, so sánh hệ sinh thái OLAP/Streaming ngày 04/12) và chốt Contract Workshop nhóm.
 
-* **[Tuần 10 (07/12 - 11/12/2026) - Kế hoạch dự kiến: Triển khai Workshop Nhóm & Quản trị dữ liệu (AWS Lake Formation)](1.10-week10/)**
-  * Tập trung phát triển module Member 2 trong bài Workshop nhóm; học và áp dụng phân quyền tập trung với AWS Lake Formation.
+* **[Tuần 10 (07/12 - 11/12/2026) - Đã hoàn thành: Triển khai Workshop Nhóm & Quản trị dữ liệu (AWS Lake Formation)](1.10-week10/)**
+  * Hoàn thiện phát triển module Member 2 trong bài Workshop nhóm; áp dụng phân quyền tập trung với AWS Lake Formation và Masking View.
 
-* **[Tuần 11 (14/12 - 18/12/2026) - Kế hoạch dự kiến: Tích hợp Workshop Nhóm, Bảo mật KMS & Tối ưu chi phí FinOps](1.11-week11/)**
-  * Kiểm thử tích hợp End-to-End và Chaos Test; áp dụng mã hóa AWS KMS (CMK), AWS Glue Data Quality và quản trị chi phí FinOps.
+* **[Tuần 11 (14/12 - 18/12/2026) - Đã hoàn thành: Deploy AWS Cloud (17/12), Quay Video Demo & Hoàn thiện Nộp Workshop](1.11-week11/)**
+  * Kiểm thử tích hợp End-to-End, Chaos Test, áp dụng KMS/DQDL/FinOps; deploy thành công 5 stacks AWS CDK lên AWS Cloud (17/12), quay xong video demo, chụp đủ ảnh minh chứng AWS Console và hoàn thiện toàn bộ tài liệu nộp Workshop.
 
 * **[Tuần 12 (21/12 - 25/12/2026) - Kế hoạch dự kiến: Hoàn thiện Internship Report, Capstone Project & Bảo vệ thực tập](1.12-week12/)**
   * Hoàn thiện toàn bộ Báo cáo thực tập, tổng kết đồ án End-to-End Cloud Data Platform, diễn tập demo và bảo vệ trước Mentor FCAJ.

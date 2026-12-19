@@ -1,6 +1,6 @@
 ---
 title: "Worklog"
-date: 2026-12-04
+date: 2026-12-20
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 This section tracks the weekly worklog throughout the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** program focusing on **Cloud Data Engineering** (following a consistent **Monday - Wednesday - Friday** AWS study and lab schedule).
 
-> **Current Status (04/12/2026):** Completed **Weeks 1 through 9** (including the *AWS Lake Formation Blueprints* lab on 02/12 and *Building a Data Warehouse Solution* course on 04/12 — view **[AWS Skill Builder Certificates Folder on Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Weeks 10 through 12** outline the planned schedule through the end of the internship (31/12/2026).
+> **Current Status (20/12/2026):** Completed **Weeks 1 through 11** (deployed 5 AWS CDK stacks to AWS Cloud on 17/12, completed end-to-end demo video recording, captured full AWS Console evidence screenshots, finalized architecture diagrams, and ready for the 20/12/2026 Workshop submission — view **[AWS Skill Builder Certificates Folder on Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Week 12** covers final defense preparation.
 
 ### 12-Week Internship Roadmap:
 
@@ -39,11 +39,11 @@ This section tracks the weekly worklog throughout the **Workforce Bootcamp - Fir
 * **[Week 9 (30/11 - 04/12/2026) - Completed: Airflow Orchestration, Lake Formation Blueprints Lab & Data Warehouse Course](1.9-week9/)**
   * Apache Airflow (Amazon MWAA), completed the **Automate Data Lake Creation using AWS Lake Formation Blueprints** lab (02/12), completed the **Building a Data Warehouse Solution** course (Redshift Advisor, Streaming Ingestion, QuickSight SPICE, OLAP/Streaming benchmarks on 04/12), and locked Workshop contracts.
 
-* **[Week 10 (07/12 - 11/12/2026) - Planned: Team Workshop Implementation & Data Governance (AWS Lake Formation)](1.10-week10/)**
-  * Core Member 2 module development; studying and applying centralized Table/Column/Row-level governance with AWS Lake Formation.
+* **[Week 10 (07/12 - 11/12/2026) - Completed: Team Workshop Implementation & Data Governance (AWS Lake Formation)](1.10-week10/)**
+  * Completed core Member 2 module development; applied centralized Table/Column/Row-level governance with AWS Lake Formation and Masking Views.
 
-* **[Week 11 (14/12 - 18/12/2026) - Planned: End-to-End Integration, KMS Security & FinOps Cost Optimization](1.11-week11/)**
-  * Full system integration and Chaos Testing; applying AWS KMS (CMK) encryption, Glue Data Quality rules, and FinOps cost controls.
+* **[Week 11 (14/12 - 18/12/2026) - Completed: AWS Cloud Deployment (17/12), Demo Video & Workshop Submission Prep](1.11-week11/)**
+  * Completed end-to-end integration, Chaos Testing, KMS/DQDL/FinOps; deployed 5 AWS CDK stacks to AWS Cloud (17/12), recorded full demo video, captured AWS Console evidence, and finalized all Workshop deliverables.
 
 * **[Week 12 (21/12 - 25/12/2026) - Planned: Internship Report Finalization, Capstone Summary & Final Defense](1.12-week12/)**
   * Finalizing the Internship Report, consolidating End-to-End Cloud Data Platform documentation, rehearsing demos, and defending before FCAJ Mentors.

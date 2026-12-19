@@ -12,7 +12,7 @@ pre: " <b> 4.1. </b> "
 * **Thời gian tham gia:** Thứ Ba, 29/09/2026
 * **Hình thức & Địa điểm:** Tham gia trực tiếp tại điểm cầu **Watch Party TP. Hồ Chí Minh** (Tầng 26, Tòa nhà Bitexco Financial Tower, Quận 1, TP.HCM), kết nối trực tuyến với sự kiện chính tại Khách sạn JW Marriott Hotel Hanoi.
 * **Diễn giả lãnh đạo:** Ông **Eric Yeo** - Tổng giám đốc AWS Việt Nam cùng các chuyên gia giải pháp cao cấp của AWS và đại diện doanh nghiệp.
-* **Cổng thông tin sự kiện:** [AWS Builder Center](https://builder.aws.com/content/3KMpKxUhRFeSlclpmwu5ZxBQBYL/aws-cloud-and-ai-day-hanoi-2026-building-for-the-next-phase-of-cloud-and-ai)
+* **Cổng thông tin sự kiện:** [AWS Builder Center](https://aws.amazon.com/vi/events/cloud-day-hanoi/)
 * **Video ghi hình sự kiện (Record):** [Xem lại toàn cảnh trên YouTube](https://www.youtube.com/watch?v=jWjOIfMA9qc)
 * **Đối tượng tham dự:** Lãnh đạo doanh nghiệp, các Giám đốc Công nghệ (CTO), kiến trúc sư giải pháp AWS, kỹ sư đám mây, lập trình viên AI/ML và sinh viên khối ngành Công nghệ thông tin.
 

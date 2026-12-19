@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-### Week 10 Objectives (07/12/2026 - 11/12/2026 | Status: Planned):
+### Week 10 Objectives (07/12/2026 - 11/12/2026 | Status: Completed):
 
 * Implement core **Member 2** modules for the team Workshop: `transformer.py` normalization logic and two-level out-of-order protection in `ddb_writer.py`.
 * Execute the automated test suite (`run_tests.py`) achieving 100% pass rate (64/64 tests) and run the visual walkthrough (`demo_member2_pipeline.py`).
@@ -17,7 +17,7 @@ pre: " <b> 1.10. </b> "
 
 ### Weekly Implementation & Study Schedule (Mon - Wed - Fri):
 
-| Day | Focus Area | Detailed Tasks & Implementation Plan | Expected Deliverables |
+| Day | Focus Area | Detailed Tasks & Implementation Plan | Deliverables / Outcomes |
 | :---: | :--- | :--- | :--- |
 | **Mon**<br>(07/12) | **DynamoDB Data Model, Transformer & Two-Level State Machine** | • **`Orders` Table & `transformer.py`:** Modeled `pk=ORDER#{code}`, `sk={created_date}`, `is_terminal`, and `delivery_attempt`; classified 7 terminal statuses and converted floats to `Decimal` for `boto3` compatibility.<br>• **`ddb_writer.py` Conditional Writes:** Implemented Two-Level `ConditionExpression` safeguarding `is_terminal = true` while evaluating `delivery_attempt` / `phase_rank`; duplicate or stale events return `DUPLICATE` (no-op) cleanly without polluting SQS DLQ. | • Completed `transformer.py` and `ddb_writer.py` modules. |
 | **Wed**<br>(09/12) | **Automated Testing, Visual Demo & Lake Formation Access Control** | • **Test Suite & Demo:** Execute `python run_tests.py -v` passing all **64/64 unit tests (PASSED)**; run `scripts/demo_member2_pipeline.py` proving 5-step order lifecycle handling and stale webhook rejection.<br>• **Advanced AWS Lake Formation Governance:** Extending Week 9's Blueprints lab, configure centralized permissions (`GRANT SELECT`), Column-level restrictions hiding PII (`to_phone`, `to_name`, `to_address` under Law 91/2025/QH15), and pair with `ghn_analytics.orders_masked`. | • 100% green test report and demo logs.<br>• Lake Formation permission matrix & BI masking view. |
