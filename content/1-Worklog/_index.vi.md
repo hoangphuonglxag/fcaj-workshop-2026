@@ -8,7 +8,11 @@ pre: " <b> 1. </b> "
 
 Trang này tổng hợp nhật ký công việc (Worklog) theo từng tuần trong suốt quá trình tham gia chương trình **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** với định hướng chuyên sâu **Cloud Data Engineer** (lịch học và thực hành AWS cố định vào **Thứ 2 - Thứ 4 - Thứ 6** hằng tuần).
 
-> **Trạng thái cập nhật hiện tại (20/12/2026):** Đã hoàn thành **Tuần 1 đến Tuần 11** (đã deploy 5 stacks AWS CDK lên AWS Cloud ngày 17/12, quay hoàn chỉnh video demo, chụp đầy đủ ảnh minh chứng AWS Console, vẽ sơ đồ kiến trúc và sẵn sàng nộp Workshop hạn chót 20/12/2026 — xem **[Thư mục Chứng nhận AWS Skill Builder trên Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Tuần 12** là tuần tổng kết và bảo vệ báo cáo thực tập.
+> **Trạng thái cập nhật hiện tại (20/12/2026):** Đã hoàn thành **Tuần 1 đến Tuần 11** (đã deploy 5 stacks AWS CDK lên AWS Cloud ngày 17/12, quay hoàn chỉnh video demo, chụp đầy đủ ảnh minh chứng AWS Console, vẽ sơ đồ kiến trúc và hoàn thành các khóa học trực tuyến thuộc **AWS Skill Builder — Data Engineer Learning Plan**); **Tuần 12** là tuần tổng kết và bảo vệ báo cáo thực tập.
+
+### Chứng nhận Khóa học Trực tuyến — AWS Skill Builder (DE Learning Plan):
+* Trong quá trình thực tập (đặc biệt giai đoạn **01/12 – 18/12/2026** song song với triển khai dự án Workshop nhóm), mình đã chủ động hoàn thành các khóa học và bài lab thuộc lộ trình **AWS Skill Builder (Data Engineer Learning Plan)**.
+* **Thư mục tổng hợp chứng nhận (Google Drive):** [Skill Builder (DE Learning Plan) — Certificates](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)
 
 ### Lộ trình thực tập 12 tuần:
 

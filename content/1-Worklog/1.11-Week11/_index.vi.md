@@ -29,3 +29,4 @@ pre: " <b> 1.11. </b> "
 
 1. **Vận hành hệ thống dữ liệu hoàn chỉnh:** Toàn bộ kiến trúc GHN Logistics Analytics Platform hoạt động trơn tru từ khâu tiếp nhận, phục vụ thời gian thực, lưu trữ Lakehouse cho tới bảng điều khiển phân tích.
 2. **Nâng cao tiêu chuẩn an toàn & chất lượng:** Làm chủ kỹ năng mã hóa dữ liệu với KMS, kiểm định chất lượng dữ liệu tự động với Glue Data Quality và tối ưu hóa chi phí theo chuẩn FinOps.
+3. **Hoàn thiện chứng nhận AWS Skill Builder:** Lưu trữ đầy đủ chứng nhận các khóa học trực tuyến thuộc **Data Engineer Learning Plan** tại [Skill Builder (DE Learning Plan) — Certificates (Google Drive)](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b).

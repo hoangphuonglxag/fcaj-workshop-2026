@@ -29,3 +29,4 @@ pre: " <b> 1.10. </b> "
 
 1. **Production-Grade Serving Engine:** Resolve out-of-order webhook race conditions via DynamoDB Conditional Writes with sub-15 ms lookup latency.
 2. **End-to-End Lake Formation Proficiency:** Combine automated Blueprints ingestion (Week 9) with fine-grained column/row governance and PII masking (Week 10).
+3. **Continuous AWS Skill Builder Learning:** Completed additional online modules in the **Data Engineer Learning Plan** — view [Skill Builder (DE Learning Plan) — Certificates (Google Drive)](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b).

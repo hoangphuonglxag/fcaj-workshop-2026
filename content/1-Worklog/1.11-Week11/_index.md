@@ -29,3 +29,4 @@ pre: " <b> 1.11. </b> "
 
 1. **Full-Stack Lakehouse Operation:** Delivered a cohesive GHN Logistics Analytics Platform spanning ingestion, sub-second serving, Iceberg storage, and BI analytics.
 2. **Security, Quality & Cost Discipline:** Applied AWS KMS encryption, automated Glue Data Quality rules, and Well-Architected FinOps guardrails.
+3. **AWS Skill Builder Certification Portfolio:** Archived completion certificates for the **Data Engineer Learning Plan** at [Skill Builder (DE Learning Plan) — Certificates (Google Drive)](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b).

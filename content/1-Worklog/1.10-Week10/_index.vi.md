@@ -29,3 +29,4 @@ pre: " <b> 1.10. </b> "
 
 1. **Hoàn thiện module Serving đạt chuẩn chất lượng cao:** Giải quyết triệt để bài toán Out-of-Order Webhook bằng DynamoDB Conditional Writes, bảo đảm độ trễ phản hồi dưới 15 ms.
 2. **Làm chủ trọn vẹn AWS Lake Formation:** Kết hợp tự động hóa nạp dữ liệu bằng Blueprints (Tuần 9) với phân quyền chi tiết cấp cột/dòng và che mờ PII (Tuần 10).
+3. **Học tập chủ động trên AWS Skill Builder:** Hoàn thành thêm các khóa học trực tuyến thuộc lộ trình **Data Engineer Learning Plan** — xem [Skill Builder (DE Learning Plan) — Certificates (Google Drive)](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b).

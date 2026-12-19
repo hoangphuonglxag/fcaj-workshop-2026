@@ -8,7 +8,11 @@ pre: " <b> 1. </b> "
 
 This section tracks the weekly worklog throughout the **Workforce Bootcamp - First Cloud AI Journey (FCAJ)** program focusing on **Cloud Data Engineering** (following a consistent **Monday - Wednesday - Friday** AWS study and lab schedule).
 
-> **Current Status (20/12/2026):** Completed **Weeks 1 through 11** (deployed 5 AWS CDK stacks to AWS Cloud on 17/12, completed end-to-end demo video recording, captured full AWS Console evidence screenshots, finalized architecture diagrams, and ready for the 20/12/2026 Workshop submission — view **[AWS Skill Builder Certificates Folder on Google Drive](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)**); **Week 12** covers final defense preparation.
+> **Current Status (20/12/2026):** Completed **Weeks 1 through 11** (deployed 5 AWS CDK stacks to AWS Cloud on 17/12, recorded full end-to-end demo video, captured AWS Console evidence screenshots, finalized architecture diagrams, and completed online courses under the **AWS Skill Builder — Data Engineer Learning Plan**); **Week 12** covers final defense preparation.
+
+### Online Course Certificates — AWS Skill Builder (DE Learning Plan):
+* Alongside team Workshop implementation (especially during **01/12 – 18/12/2026**), I completed self-paced courses and hands-on labs from the **AWS Skill Builder (Data Engineer Learning Plan)**.
+* **Certificates Repository (Google Drive):** [Skill Builder (DE Learning Plan) — Certificates](https://drive.google.com/drive/folders/1gv_LUholWrmcCkfjnFeojdfrbCGuyN_b)
 
 ### 12-Week Internship Roadmap:
 
