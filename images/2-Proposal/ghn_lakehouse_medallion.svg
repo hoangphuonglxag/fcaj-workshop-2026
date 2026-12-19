@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" width="1100" height="390" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="390" fill="#ffffff" rx="8"/>
+  <text x="550" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Module 03: Apache Iceberg Medallion Lakehouse (Member 3)</text>
+  <text x="550" y="52" text-anchor="middle" font-size="11.5" fill="#64748b">Local Parity: Trino 435 + MinIO + Iceberg REST  |  AWS Production: Amazon Athena v3 + Glue Catalog + Step Functions</text>
+
+  <!-- Stage 1: Bronze -->
+  <g filter="url(#sh)">
+    <rect x="24" y="84" width="210" height="170" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
+    <rect x="24" y="84" width="210" height="30" rx="8" fill="#ea580c"/>
+    <text x="129" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">BRONZE (Immutable)</text>
+    <text x="129" y="135" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">S3 / MinIO Raw JSON</text>
+    <text x="129" y="153" text-anchor="middle" font-size="10" fill="#475569">bronze_staging/raw/*.json</text>
+    <line x1="42" y1="168" x2="216" y2="168" stroke="#fed7aa" stroke-width="1"/>
+    <text x="129" y="188" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">iceberg.bronze_staging</text>
+    <text x="129" y="205" text-anchor="middle" font-size="10.5" fill="#c2410c" font-weight="600">.ghn_events</text>
+    <text x="129" y="224" text-anchor="middle" font-size="10" fill="#64748b">raw_sha256 + raw_uri lineage</text>
+  </g>
+
+  <!-- Stage 2: Staging + Quarantine -->
+  <g filter="url(#sh)">
+    <rect x="274" y="84" width="224" height="170" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <rect x="274" y="84" width="224" height="30" rx="8" fill="#2563eb"/>
+    <text x="386" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">STAGING &amp; QUALITY</text>
+    <text x="386" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">project_bronze_to_staging.py</text>
+    <text x="386" y="153" text-anchor="middle" font-size="10" fill="#475569">delivery_attempt • phase_rank • Decimal</text>
+    <rect x="290" y="166" width="192" height="32" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="386" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">normalized_orders (7d buffer)</text>
+    <rect x="290" y="206" width="192" height="34" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="386" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b91c1c">quarantine_records (30d)</text>
+  </g>
+
+  <!-- Stage 3: Silver -->
+  <g filter="url(#sh)">
+    <rect x="538" y="84" width="256" height="170" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <rect x="538" y="84" width="256" height="30" rx="8" fill="#15803d"/>
+    <text x="666" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SILVER (Athena v3 MERGE INTO)</text>
+    <rect x="554" y="126" width="224" height="44" rx="5" fill="#ffffff" stroke="#86efac"/>
+    <text x="666" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">ghn_analytics.order_events</text>
+    <text x="666" y="160" text-anchor="middle" font-size="9.8" fill="#475569">Append-only audit log (sql/02)</text>
+    <rect x="554" y="180" width="224" height="60" rx="5" fill="#ffffff" stroke="#86efac"/>
+    <text x="666" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">ghn_analytics.orders</text>
+    <text x="666" y="214" text-anchor="middle" font-size="9.8" fill="#475569">Two-Level State Machine (sql/03)</text>
+    <text x="666" y="229" text-anchor="middle" font-size="9.5" fill="#64748b">COALESCE enrichment + REDACTED guard</text>
+  </g>
+
+  <!-- Stage 4: Gold & BI -->
+  <g filter="url(#sh)">
+    <rect x="834" y="84" width="242" height="170" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+    <rect x="834" y="84" width="242" height="30" rx="8" fill="#ca8a04"/>
+    <text x="955" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GOLD &amp; MASKED BI</text>
+    <rect x="850" y="126" width="210" height="54" rx="5" fill="#ffffff" stroke="#fde047"/>
+    <text x="955" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#a16207">delivery_kpis • shop_daily_kpis</text>
+    <text x="955" y="160" text-anchor="middle" font-size="10" fill="#475569">route_kpis (FADR, OTDR, Lead Time)</text>
+    <text x="955" y="173" text-anchor="middle" font-size="9.5" fill="#15803d" font-weight="600">Zero PII Columns</text>
+    <rect x="850" y="190" width="210" height="48" rx="5" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="955" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">ghn_analytics.orders_masked</text>
+    <text x="955" y="225" text-anchor="middle" font-size="9.8" fill="#475569">Law 91/2025 View → QuickSight</text>
+  </g>
+
+  <!-- Step Functions & Maintenance Bar -->
+  <rect x="24" y="286" width="1052" height="80" rx="8" fill="#f8fafc" stroke="#283e5b" stroke-width="1.5"/>
+  <text x="550" y="310" text-anchor="middle" font-size="12.5" font-weight="700" fill="#283e5b">AWS CDK AnalyticsStack — Orchestration &amp; Daily Iceberg Maintenance</text>
+  <text x="295" y="336" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">LakehouseCurationStateMachine (Hourly :15)</text>
+  <text x="295" y="353" text-anchor="middle" font-size="10" fill="#475569">BronzeProjector → MERGE order_events → MERGE orders → Refresh Gold KPIs</text>
+  <line x1="550" y1="322" x2="550" y2="358" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="810" y="336" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">LakehouseMaintenanceStateMachine (02:00 AM ICT)</text>
+  <text x="810" y="353" text-anchor="middle" font-size="10" fill="#475569">Prune Staging (7d) → OPTIMIZE REWRITE DATA USING BIN_PACK → VACUUM (OCC-Safe)</text>
+
+  <!-- Flow Arrows -->
+  <line x1="234" y1="169" x2="272" y2="169" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="498" y1="169" x2="536" y2="169" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="794" y1="169" x2="832" y2="169" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+</svg>
