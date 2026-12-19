@@ -1,31 +1,51 @@
 ---
-title: "Workshop"
-date: 2024-01-01
+title: "Workshop - GHN Logistics Analytics Platform (Data Lakehouse)"
+menuTitle: "Workshop (GHN Lakehouse)"
+date: 2026-12-16
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
+- **Mã nguồn Workshop:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- **Đơn vị thực hiện:** Nhóm HelloWorld (5 thành viên — Contract-Driven Independent Domains)
+- **Vai trò trực tiếp thực hiện:** **Member 2 – Real-Time Serving & State Machine Engineer** *(Đinh Hoàng Phương)*
+- **Trạng thái triển khai:** Đã kiểm thử hoàn chỉnh trên môi trường **Local Docker (LocalStack + MinIO + Iceberg REST + Trino 435)** với toàn bộ Unit Tests & **6/6 Chaos Tests**; đã triển khai 5 stacks **AWS CDK (Python)** lên AWS Cloud (`CREATE_COMPLETE`) và xác thực trên AWS Console (SQS FIFO, DynamoDB, Step Functions, Athena v3 Iceberg, CloudWatch, QuickSight).
 
+---
 
+## Tổng Quan Kiến Trúc 5 Modules
 
-## Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+Hệ thống thu thập, xử lý thời gian thực và phân tích dữ liệu vận đơn **Giao Hàng Nhanh (GHN)** trên AWS theo kiến trúc **Webhook-first + SQS FIFO + DynamoDB + Serverless Apache Iceberg (Athena v3)**, được chia làm 5 module độc lập:
 
-#### Tổng quan
+| Module | Thành viên phụ trách | Thành phần cốt lõi |
+|--------|----------------------|---------------------|
+| **Module 01** | Member 1 — Nguyễn Tiến Đạt *(Tech Lead & Webhook)* | Docker Compose Harness, API Gateway + HMAC-SHA256 Webhook Receiver, S3 Raw, SQS FIFO, Reconciliation Lambda |
+| **Module 02 (Trọng tâm)** | **Member 2 — Đinh Hoàng Phương *(Serving & State Machine)*** | **Lambda Processor, Two-Level Hierarchical State Machine (`transformer.py`), DynamoDB Conditional Writes (`ddb_writer.py`, `< 15 ms`), Bronze Parquet dump & CDK `ProcessingStack`** |
+| **Module 03** | Member 3 — Nguyễn Đình Tấn Lộc *(Lakehouse & Athena Iceberg)* | Medallion Data Lakehouse trên Apache Iceberg (Bronze → Staging → Silver → Gold), Trino/Athena v3 SQL `MERGE INTO`, `OPTIMIZE`/`VACUUM`, AWS CDK `AnalyticsStack` & Step Functions |
+| **Module 04** | Member 4 — Nguyễn Vũ Minh *(Security & Compliance)* | Luật 91/2025/QH15, KMS CMK, S3 Lifecycle, Masking View `orders_masked`, `redact_order.py` (`REDACTED`) |
+| **Module 05** | Member 5 — Võ Minh Khôi *(QA, Chaos & BI)* | Simulator 10.000 đơn, 6 kịch bản Chaos Test (`TC-01` → `TC-06`), Amazon QuickSight KPI Dashboard |
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+---
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+## Nội Dung 11 Chương Hướng Dẫn Thực Hành
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+1. [5.1 - Tổng Quan Kiến Trúc & ADR 005](./5.1-Workshop-overview/) — Kiến trúc 5 module & lý do chọn Athena v3 Serverless Iceberg thay Glue PySpark
+2. [5.2 - Chuẩn Bị Môi Trường Local Docker](./5.2-Prerequisite/) — Cài đặt Python, Docker Compose (LocalStack, MinIO, Iceberg REST, Trino 435)
+3. [5.3 - Khởi Tạo Lakehouse & Bảng Apache Iceberg (DDL)](./5.3-Iceberg-DDL/) — Tạo schema `bronze_staging`, `ghn_analytics` và các bảng Iceberg phân vùng
+4. [5.4 - Luồng Bronze & Bronze Staging Projection](./5.4-Bronze-Staging/) — Lưu JSON bất biến (`raw_uri`), cách ly dữ liệu lỗi (`quarantine_records`) & chiếu dữ liệu sang Staging
+5. [5.5 - Tầng Silver & Two-Level State Machine (`MERGE INTO`)](./5.5-Silver-Merge/) — Xử lý `order_events` bất biến & `orders` chống clock-skew / stale out-of-order
+6. [5.6 - Tầng Gold KPIs & Bảo Trì (`OPTIMIZE` / `VACUUM`)](./5.6-Gold-Maintenance/) — Tổng hợp `delivery_kpis`, `shop_daily_kpis`, `route_kpis` và nén file `BIN_PACK`
+7. [5.7 - Masking View (Luật 91/2025) & QuickSight BI](./5.7-Masking-BI/) — Che mờ PII qua `orders_masked` và bộ 7 KPI BI không chứa PII
+8. [5.8 - Hạ Tầng AWS CDK (Python) & Step Functions](./5.8-AWS-CDK/) — Triển khai `AnalyticsStack`: Glue Catalog, Athena v3 Workgroup & 2 State Machines
+9. [5.9 - Kiểm Thử Tự Động & Chaos Testing](./5.9-Testing/) — Chạy Unit Tests, `validate_lakehouse.py`, `verify_webhook_replay.py` & 6 Chaos Tests
+10. [5.10 - Ước Tính Chi Phí (~$40/tháng)](./5.10-Cost/) — Bảng chi phí chi tiết từng dịch vụ & tối ưu chi phí Lakehouse dưới $2/tháng
+11. [5.11 - Dọn Dẹp Tài Nguyên (Clean-up)](./5.11-Cleanup/) — Tắt môi trường Docker local và thu hồi tài nguyên AWS CDK
 
-#### Nội dung
+---
 
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+## Luồng Dữ Liệu & Kiến Trúc Chi Tiết
+
+![Kiến trúc Tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/ghn_platform_architecture.svg)
+
+![Kiến trúc Medallion Data Lakehouse – Apache Iceberg](/images/2-Proposal/ghn_lakehouse_medallion.svg)

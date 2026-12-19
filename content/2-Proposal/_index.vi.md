@@ -8,10 +8,21 @@ pre: " <b> 2. </b> "
 
 ## Dự Án: Nền Tảng Dữ Liệu Logistics Cho GHN (GHN Logistics Analytics Platform)
 
-* **Đơn vị thực hiện:** Nhóm HelloWorld
+* **Đơn vị thực hiện:** Nhóm HelloWorld (5 thành viên — Contract-Driven Independent Domains)
 * **Thành viên phụ trách kỹ thuật (Member 2):** Đinh Hoàng Phương (Data Engineering / Real-time Serving & State Machine)
+* **Mã nguồn dự án chung:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
 * **Vai trò hệ thống:** Nền tảng dữ liệu phía doanh nghiệp / đối tác tích hợp (Merchant Data Platform), kết nối trực tiếp với dịch vụ vận chuyển Giao Hàng Nhanh (GHN)
-* **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và sẵn sàng triển khai
+* **Trạng thái:** Kiến trúc đã chốt, hoàn thiện bộ kiểm thử và đã triển khai 5 stacks AWS CDK lên AWS Cloud
+
+### Phân công nhóm (5 thành viên)
+
+| Thành viên | Vai trò / Module phụ trách | Phạm vi chính |
+|---|---|---|
+| **Member 1** *(Nguyễn Tiến Đạt)* | Tech Lead & Webhook Ingestion | Docker local harness, API Gateway + HMAC-SHA256, Webhook Receiver Lambda, SQS FIFO, Reconciliation Job (03:00 AM) |
+| **Member 2** *(Đinh Hoàng Phương)* | Real-Time Serving & State Machine | Processor Lambda, 2-Level Hierarchical State Machine (`delivery_attempt`, `phase_rank`, `is_terminal`), DynamoDB Conditional Writes (`< 15 ms`), Bronze Parquet dump |
+| **Member 3** *(Nguyễn Đình Tấn Lộc)* | Data Lakehouse & Athena Iceberg | Apache Iceberg v2 DDL (`silver.order_events`, `silver.orders`, `gold.*`), Athena v3 Serverless `MERGE INTO`, Partition Pruning, AWS Step Functions (`OPTIMIZE`/`VACUUM`) |
+| **Member 4** *(Nguyễn Vũ Minh)* | Data Governance, Security & Compliance | AWS KMS CMK, IAM Least Privilege Matrix, S3 Lifecycle, PII Masking Views & Redaction tuân thủ Luật 91/2025/QH15 |
+| **Member 5** *(Võ Minh Khôi)* | QA, Chaos Testing & BI | Webhook & multi-shop dataset simulator, 6-scenario Chaos Test Suite (`TC-01`..`TC-06`), Amazon QuickSight Dashboard |
 
 ---
 

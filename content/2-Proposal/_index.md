@@ -8,10 +8,21 @@ pre: " <b> 2. </b> "
 
 ## Project: Logistics Data Platform for GHN (GHN Logistics Analytics Platform)
 
-* **Project Team:** HelloWorld Group
+* **Project Team:** HelloWorld Group (5 members — Contract-Driven Independent Domains)
 * **Lead Engineer (Member 2):** Dinh Hoang Phuong (Data Engineering / Real-time Serving & State Machine)
+* **Shared Project Repository:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
 * **System Role:** Enterprise Merchant Data Platform integrating directly with Giao Hang Nhanh (GHN) carrier logistics services
-* **Status:** Architecture finalized, comprehensive test suite passing, ready for deployment
+* **Status:** Architecture finalized, comprehensive test suite passing, 5 AWS CDK stacks deployed to AWS Cloud
+
+### Team Division (5 Members)
+
+| Member | Role / Module | Core Scope |
+|---|---|---|
+| **Member 1** *(Nguyen Tien Dat)* | Tech Lead & Webhook Ingestion | Docker local harness, API Gateway + HMAC-SHA256, Webhook Receiver Lambda, SQS FIFO, 03:00 AM Reconciliation Job |
+| **Member 2** *(Dinh Hoang Phuong)* | Real-Time Serving & State Machine | Processor Lambda, 2-Level Hierarchical State Machine (`delivery_attempt`, `phase_rank`, `is_terminal`), DynamoDB Conditional Writes (`< 15 ms`), Bronze Parquet dump |
+| **Member 3** *(Nguyen Dinh Tan Loc)* | Data Lakehouse & Athena Iceberg | Apache Iceberg v2 DDL (`silver.order_events`, `silver.orders`, `gold.*`), Athena v3 Serverless `MERGE INTO`, Partition Pruning, AWS Step Functions (`OPTIMIZE`/`VACUUM`) |
+| **Member 4** *(Nguyen Vu Minh)* | Data Governance, Security & Compliance | AWS KMS CMK, IAM Least Privilege Matrix, S3 Lifecycle, PII Masking Views & Redaction under Law 91/2025/QH15 |
+| **Member 5** *(Vo Minh Khoi)* | QA, Chaos Testing & BI | Webhook & multi-shop dataset simulator, 6-scenario Chaos Test Suite (`TC-01`..`TC-06`), Amazon QuickSight Dashboard |
 
 ---
 
