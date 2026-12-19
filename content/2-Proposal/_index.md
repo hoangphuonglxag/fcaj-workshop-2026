@@ -1,231 +1,128 @@
 ---
-title: "Proposal"
-date: 2026-10-15
+title: "Proposal - GHN Logistics Analytics Platform"
+menuTitle: "Proposal (GHN Lakehouse)"
+date: 2026-12-16
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-## Project: Logistics Data Platform for GHN (GHN Logistics Analytics Platform)
-
-* **Project Team:** HelloWorld Group (5 members — Contract-Driven Independent Domains)
-* **Lead Engineer (Member 2):** Dinh Hoang Phuong (Data Engineering / Real-time Serving & State Machine)
-* **Shared Project Repository:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
-* **System Role:** Enterprise Merchant Data Platform integrating directly with Giao Hang Nhanh (GHN) carrier logistics services
-* **Status:** Architecture finalized, comprehensive test suite passing, 5 AWS CDK stacks deployed to AWS Cloud
-
-### Team Division (5 Members)
-
-| Member | Role / Module | Core Scope |
-|---|---|---|
-| **Member 1** *(Nguyen Tien Dat)* | Tech Lead & Webhook Ingestion | Docker local harness, API Gateway + HMAC-SHA256, Webhook Receiver Lambda, SQS FIFO, 03:00 AM Reconciliation Job |
-| **Member 2** *(Dinh Hoang Phuong)* | Real-Time Serving & State Machine | Processor Lambda, 2-Level Hierarchical State Machine (`delivery_attempt`, `phase_rank`, `is_terminal`), DynamoDB Conditional Writes (`< 15 ms`), Bronze Parquet dump |
-| **Member 3** *(Nguyen Dinh Tan Loc)* | Data Lakehouse & Athena Iceberg | Apache Iceberg v2 DDL (`silver.order_events`, `silver.orders`, `gold.*`), Athena v3 Serverless `MERGE INTO`, Partition Pruning, AWS Step Functions (`OPTIMIZE`/`VACUUM`) |
-| **Member 4** *(Nguyen Vu Minh)* | Data Governance, Security & Compliance | AWS KMS CMK, IAM Least Privilege Matrix, S3 Lifecycle, PII Masking Views & Redaction under Law 91/2025/QH15 |
-| **Member 5** *(Vo Minh Khoi)* | QA, Chaos Testing & BI | Webhook & multi-shop dataset simulator, 6-scenario Chaos Test Suite (`TC-01`..`TC-06`), Amazon QuickSight Dashboard |
+- **Project Team:** HelloWorld Group (5 members — Nguyen Tien Dat, Dinh Hoang Phuong, Nguyen Dinh Tan Loc, Nguyen Vu Minh, Vo Minh Khoi)
+- **Author:** Dinh Hoang Phuong (Data Engineering – Member 2: Real-Time Serving & State Machine Engineer)
+- **System Role:** Merchant Data Platform integrating with Giao Hang Nhanh (GHN) shipping services
+- **Project Repository:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- **Status:** Finalized architecture, verified on Local Docker Harness (Trino 435 + MinIO + Iceberg REST + LocalStack), 5 AWS CDK stacks deployed to AWS Cloud
 
 ---
 
 ## 1. Executive Summary
 
-The GHN Logistics Analytics Platform is architected to ingest end-to-end delivery lifecycle events from Giao Hang Nhanh (GHN) and serve two distinct enterprise operational and analytical requirements via dedicated decoupled data paths:
+The platform ingests, processes in real time, and analyzes **Giao Hang Nhanh (GHN)** shipment events on AWS via two dedicated paths:
 
-| Criteria | Operational Serving Path | Analytical Lakehouse Path |
-|---|---|---|
-| **Primary Ingestion Source** | Webhooks (real-time event streaming from GHN) | Webhooks + Daily reconciliation batch at 03:00 |
-| **Storage Technology** | Amazon DynamoDB (sub-15ms single-order lookups) | Apache Iceberg on Amazon S3 (Silver & Gold Tables) |
-| **Compute Engine** | AWS Lambda (Event-driven Processor) | Amazon Athena v3 Serverless (`MERGE INTO` ACID) |
-| **Data Freshness** | Less than 5 seconds (Near real-time) | Up to 60 minutes (Micro-batch) |
-| **Target Consumers** | Customer Support (CS), Warehouse Operations | Executive Management, BI & Data Analytics Teams |
+| Aspect | Real-Time Serving Path | Analytical Lakehouse Path |
+|--------|------------------------|---------------------------|
+| **Primary Source** | GHN Webhook (push) | Webhook + daily 03:00 reconciliation |
+| **Storage Layer** | Amazon DynamoDB (point lookup) | **Apache Iceberg on S3** (Bronze → Staging → Silver → Gold) |
+| **Compute Engine** | AWS Lambda | **Amazon Athena Engine v3 Serverless** (`MERGE INTO`) |
+| **Data Freshness** | `< 5 seconds` | `<= 60 minutes` |
+| **Consumers** | Customer Support, Operations | BI / Analytics (Amazon QuickSight) |
 
-Three core architectural decisions:
+### Three Core Architectural Decisions
+1. **Webhook-first, polling strictly for reconciliation:** Polling 60,000–90,000 open orders every 5 minutes generates 17–26M API calls/day and triggers GHN rate-limiting (`429`). Polling runs once daily at `03:00` solely to heal missed webhooks.
+2. **Apache Iceberg + Athena v3 Serverless over Scheduled Glue PySpark (ADR 005):** Orders transition 5–7 times across their lifecycle, requiring row-level upserts. Serverless **Athena v3 `MERGE INTO`** achieves this for **under $2/month**, avoiding `$30–$60/month` hourly Glue Spark clusters.
+3. **Immutable Terminal States (Two-Level State Machine):** Terminal orders (`delivered`, `returned`, `cancelled`, etc.) are never overwritten by delayed stale events, while valid second delivery attempts (`delivery_attempt = 2`) are cleanly preserved.
 
-1. **Webhook-First with Daily Reconciliation Polling:** Webhook reception serves as the primary real-time pipeline. Polling all active open orders every 5 minutes would generate 17 to 26 million API calls daily (~200 to 300 requests/sec), resulting in immediate HTTP 429 rate-limiting from GHN. Polling is strictly executed once daily at 03:00 to reconcile dropped webhook packets.
-2. **Serverless Apache Iceberg on S3 via Athena v3:** Each delivery order undergoes 5 to 7 status transitions throughout its lifecycle, necessitating row-level upserts. Utilizing Athena v3 serverless `MERGE INTO` accomplishes this at under $2/month, eliminating the substantial operational expense of persistent Glue Spark clusters ($30 - $60/month).
-3. **Out-of-Order Resilient State Machine:** Orders reaching terminal fulfillment statuses (`delivered`, `returned`, `cancelled`) are permanently shielded from legacy out-of-order updates, preventing stale event overwrites.
-
-Total estimated infrastructure cost: **~$40/month**, well within the allocated $200 AWS Credit for the 3-month internship program.
-
----
-
-## 2. Problem Statement and Business Context
-
-GHN serves as a primary shipping carrier for enterprise e-commerce merchants. Air waybill and fulfillment data constitute legal contractual documents and tax accounting evidence, requiring strict compliance with Vietnam Personal Data Protection regulations (**Decree 13/2023/ND-CP** and **Law 91/2025/QH15**).
-
-Three technical characteristics drive the architectural design:
-
-* **Production Scale:** The platform ingests an average of 30,000 new orders daily, maintaining 60,000 to 90,000 active open orders across the fulfillment network at any given moment.
-* **High Mutable State:** Each order transitions through 5 to 7 operational states (`ready_to_pick` -> `picking` -> `storing` -> `delivering` -> `delivered`). The dataset is inherently mutable rather than purely append-only.
-* **Restricted Upstream Query Interfaces:** GHN does not provide a list-orders endpoint; tracking details require an exact `order_code`. Consequently, active order codes must be maintained as internal pipeline state rather than static configuration.
+Estimated total monthly cost: **~$40/month**, comfortably within the `$200` 3-month AWS credit budget.
 
 ---
 
-## 3. Project Goals and Scope
+## 2. Context & Business Problem
 
-### Technical Goals
-* Capture 100% of order lifecycle events, ensuring zero data loss even during carrier-to-cloud network interruptions.
-* Deliver sub-15ms single-order point lookups for customer support and operational tracking portals.
-* Provide operational KPI reports refreshed within 60 minutes of upstream occurrence.
-* Enforce regulatory compliance with Law 91/2025/QH15: BI consumers never view raw customer Personally Identifiable Information (PII).
-
-### Out of Scope
-* Physical inventory warehousing, product catalog management, and direct cash-on-delivery (COD) reconciliation.
-* Replacing core enterprise Order Management Systems (OMS).
+Three domain characteristics drive the platform architecture:
+- **Scale:** ~30,000 orders/day with 60,000–90,000 active open orders at any given time.
+- **Mutable Lifecycle:** Orders undergo 5–7 status transitions (`ready_to_pick` → `picking` → `storing` → `delivering` → `delivered`), requiring ACID upsert semantics rather than append-only Parquet files.
+- **No List-Orders API:** GHN requires an explicit `order_code` to fetch order details, making the active Watchlist a stateful pipeline table in DynamoDB.
 
 ---
 
-## 4. Proposed Solution Architecture
+## 3. Objectives & Scope
 
-![Overall Architecture Diagram of GHN Logistics Analytics Platform](/images/2-Proposal/architechture_proposal.png)
+### Objectives
+- Capture **100% of shipment status transitions**, including recovery from webhook network drops.
+- Deliver single-order point lookups in DynamoDB under **`15 ms`**.
+- Refresh operational BI KPIs (FADR, Return Rate, OTDR, Lead Time) within **`<= 60 minutes`**.
+- Comply with **Vietnam Personal Data Protection Law 91/2025/QH15**: BI consumers query masked views (`orders_masked`) with zero raw PII exposure.
 
-```mermaid
-graph TD
-  WH[GHN Webhook] --> APIGW[Amazon API Gateway]
-  APIGW --> RECEIVER[Webhook Receiver Lambda]
-  RECEIVER --> RAW[Amazon S3 Raw]
-  RECEIVER --> FIFO[Amazon SQS FIFO]
-  CRON[EventBridge Cron 03:00] --> RECON[Reconciliation Lambda]
-  RECON --> FIFO
-  FIFO --> PROC[Processor Lambda]
-  PROC --> DDB[Amazon DynamoDB Orders]
-  PROC --> DLQ[Amazon SQS DLQ]
-  PROC --> BRONZE[Amazon S3 Bronze Parquet]
-  BRONZE --> MERGE[Amazon Athena v3]
-  MERGE --> EVENTS[Iceberg silver.order_events]
-  MERGE --> ORDERS[Iceberg silver.orders]
-  EVENTS --> GOLD[Iceberg gold.delivery_kpis]
-  ORDERS --> QS[Amazon QuickSight]
-  GOLD --> QS
+### Out-of-Scope
+- Product catalog, inventory management, and cash-on-delivery accounting reconciliation.
+- Replacing the merchant's internal OMS.
+
+---
+
+## 4. System Architecture (5 Independent Modules)
+
+![GHN Logistics Analytics Platform — AWS Architecture](/images/5-Workshop/aws-architecture.png)
+*Figure 1: End-to-End Serverless Dual-Path Architecture — GHN Logistics Analytics Platform on AWS (`ap-southeast-1`) — [Download draw.io XML](/files/aws-architecture.drawio.xml)*
+
+![Module 03 Apache Iceberg Medallion Lakehouse Architecture](/images/2-Proposal/ghn_lakehouse_medallion.svg)
+*Figure 2: Detailed Module 03 Architecture — Apache Iceberg Medallion Lakehouse (Member 3 Ownership)*
+
+### Data Layers & Single Source of Truth
+
+| Layer | Storage | Single Source of Truth For | Retention |
+|-------|---------|----------------------------|-----------|
+| **Raw** | S3 `raw/` | Immutable backup of all incoming Webhook/API payloads | 30 days Standard → Glacier, expires at 365 days |
+| **Bronze & Staging** | S3 `bronze_staging/` (JSON + Iceberg) | Normalized analytical staging & `quarantine_records` | 7–30 day rolling buffer |
+| **Silver** | Iceberg `ghn_analytics.orders` & `order_events` | Current order state + append-only event audit log | Unlimited |
+| **Gold** | Iceberg `ghn_analytics.delivery_kpis`, `shop_daily_kpis`, `route_kpis` | Aggregated operational KPIs (zero PII columns) | Unlimited |
+| **Serving** | DynamoDB (`orders`, `watchlist`, `state`) | Sub-15ms single-order lookup & distributed fencing lease | Unlimited |
+| **Dead-Letter** | SQS DLQ | Failed/malformed payloads replayable via `replay_dlq.py` | 14 days |
+
+---
+
+## 5. Core Design: Two-Level State Machine & Lakehouse (Member 3 Ownership)
+
+The deterministic priority rule preventing clock-skew and out-of-order corruption is enforced identically across DynamoDB (`ddb_writer.py`) and Apache Iceberg (`sql/03_merge_orders.sql`):
+
+```text
+is_terminal DESC > delivery_attempt DESC > phase_rank DESC > updated_at DESC
 ```
 
-### 4.1. Data Layering and Single Source of Truth
-
-| Layer | Physical Location | Single Source of Truth For | Retention (TTL) |
-|---|---|---|---|
-| **Raw Layer** | S3 `s3://ghn-lakehouse-raw/` | Pristine audit copy of raw JSON payloads | 30 days (Lifecycle rule) |
-| **Bronze Layer** | S3 `s3://ghn-lakehouse-bronze/` | Cleaned intermediate Parquet files | 90 days |
-| **Silver Orders** | Apache Iceberg `silver.orders` | Latest validated operational status per order | Indefinite |
-| **Silver Events** | Apache Iceberg `silver.order_events` | Append-only complete historical audit log | Indefinite |
-| **Gold Layer** | Apache Iceberg `gold.delivery_kpis` | Aggregated daily and route-level KPI metrics | Indefinite |
-| **Serving Layer** | Amazon DynamoDB `Orders` table | Sub-15ms operational lookups & deduplication | Indefinite (or order lifespan) |
-| **Dead-Letter Queue** | Amazon SQS DLQ | Failed message captures for analysis and replay | 14 days |
-
-### 4.2. Necessity of the Raw S3 Tier
-The Webhook Receiver persists raw payloads to Amazon S3 Raw **prior** to publishing messages to SQS FIFO. If downstream consumer workers experience throttling, schema validation errors, or runtime exceptions, original payloads remain intact on S3, enabling complete zero-loss replay workflows.
+1. **Terminal Immunity:** The 7 terminal states (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) cannot be overwritten by stale events.
+2. **Delivery Attempt Tracking:** Computed from the `log` history array (`1 + prior delivery_fail count`). Since `delivery_fail` is non-terminal, retry attempts (`attempt = 2`) validly supersede failed attempts (`attempt = 1`).
+3. **OCC-Safe Maintenance Scheduling:** Hourly `MERGE` jobs and daily `02:00 AM ICT` `OPTIMIZE BIN_PACK` + `VACUUM` jobs are orchestrated in non-overlapping Step Functions windows to avoid Iceberg commit conflicts.
 
 ---
 
-## 5. Detailed Component Engineering
+## 6. Security, Testing & Monthly Cost Estimation
 
-### 5.1. Hierarchical State Machine & Out-of-Order Mitigation
+### Security & Compliance (Law 91/2025/QH15)
+- **Encryption at-rest:** KMS Customer Managed Keys (with rotation) on S3 Raw/Curated; AWS-managed KMS on DynamoDB & SQS.
+- **BI Masking View:** `ghn_analytics.orders_masked` masks `to_phone` (`090*****89`) and `to_name` (`N***`).
+- **Right to be Forgotten:** `scripts/redact_order.py` atomically replaces PII with `'REDACTED'` across DynamoDB and Iceberg `silver.orders`.
 
-All GHN order statuses are organized into 4 hierarchical phases:
+### Automated Verification
+- **69/69 Unit Tests** passing offline (`python3 run_tests.py`).
+- **6 Chaos Scenarios (`TC-01` → `TC-06`)** verified on Docker (Trino 435 + MinIO + Iceberg REST + LocalStack) covering FIFO ordering, 2nd-attempt retries, out-of-order protection, idempotent event logs, `log` array explosion, and Athena/Trino SQL parity.
 
-* **Phase 1 - Pick Stage:** `ready_to_pick` -> `picking` -> `picked`
-* **Phase 2 - Warehouse Transit Stage:** `storing` -> `sorting` -> `transporting`
-* **Phase 3 - Delivery & Retry Loop:** `delivering` -> `delivery_fail` -> (reschedule) -> `delivering`
-* **Phase 4 - Terminal States:** `delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`
+### Monthly Cost Estimate
 
-Conflict resolution precedence evaluation:
-
-```
-is_terminal > delivery_attempt > phase_rank > updated_at
-```
-
-1. **Terminal State Immutability:** Once an order reaches a terminal state (such as `delivered`), `is_terminal` is set to `true`. All subsequent legacy packets from prior phases are rejected.
-2. **Delivery Attempt Accounting:** `delivery_attempt = 1 + count(delivery_fail events prior to timestamp)`. A second delivery attempt (`attempt = 2`) legitimately supersedes records from the initial attempt (`attempt = 1`).
-3. **Phase Rank Ordering:** Within the same delivery attempt, `delivering` (rank 40) cannot overwrite `delivery_fail` (rank 50), regardless of client clock skew.
-
-This state machine logic is uniformly enforced across both **Amazon DynamoDB** (via `ConditionExpression` in Python/boto3) and **Apache Iceberg** (via `ROW_NUMBER()` window functions and SQL `MERGE INTO`).
-
-### 5.2. Multi-Stage Idempotency Guarantees
-
-* **Webhook to SQS FIFO:** Generated deduplication tokens `MessageDeduplicationId = sha256(order_code || status || updated_at || weight || cod)` guarantee automatic message deduplication within a 5-minute sliding window.
-* **Processor to DynamoDB:** Partition key `pk = ORDER#{order_code}` coupled with conditional expressions prevents duplicate record creation upon identical retried events.
-* **Bronze to Silver Iceberg:** Unique event tokens `event_id = sha256(order_code || status || updated_at)` inserted with `WHEN NOT MATCHED` prevent row amplification during batch re-runs.
+| AWS Service | Estimated Specification & Load | Monthly Cost (USD) |
+|-------------|--------------------------------|--------------------|
+| **API Gateway + Lambda** | Webhook Receiver (~100k req/mo) + Processor + Reconciler | ~$1.20 |
+| **SQS FIFO + DLQ** | Per-order FIFO sequencing queue | ~$0.40 |
+| **Amazon S3** | 10 GB Raw (Glacier) + 20 GB Silver/Gold Iceberg | ~$1.20 |
+| **Amazon DynamoDB** | On-demand (~1M writes + 2M reads/month) | ~$2.50 |
+| **Amazon Athena v3 Serverless** | 24 hourly `MERGE INTO` runs (~50 MB scan each) + BI queries | ~$1.50 |
+| **Amazon QuickSight** | 1 Author + Reader sessions | ~$29.00 |
+| **KMS, CloudWatch, Secrets Manager** | Key rotation, 14-day log retention, budget alerts | ~$4.50 |
+| **Total** | **Full End-to-End Platform** | **~$40.30 / month** |
 
 ---
 
-## 6. Business KPI Definitions
+## References
 
-The platform computes 4 essential logistics performance metrics:
-
-1. **First-Attempt Delivery Rate (FADR):**  
-   Measures courier delivery success on the very first dispatch attempt:  
-   `FADR = (Count of delivered orders with attempt = 1) / (Total orders completing attempt 1)`
-2. **Return Rate:**  
-   Measures return frequency across order cohorts (7 to 10-day maturation window):  
-   `Return Rate = (Count of returned orders) / (Total completed cohort orders)`
-3. **On-Time Delivery Rate (OTDR):**  
-   Evaluates SLA compliance against promised delivery dates:  
-   `OTDR = (Count of delivered orders with delivered_at <= sla_committed_at) / (Total delivered orders)`
-4. **Pick-to-Delivery Lead Time:**  
-   Average fulfillment transit duration from merchant warehouse pickup to customer receipt:  
-   `Lead Time = AVG(delivered_at - picked_at)`
-
----
-
-## 7. Security, Privacy, and Regulatory Compliance
-
-* **Encryption at Rest:** All data stored across S3, DynamoDB, and SQS is protected with AWS KMS Customer Managed Keys (CMK) featuring automated annual rotation.
-* **Dynamic Data Masking for BI:** Secure database views (`ghn_analytics.orders_masked`) redact customer personal information for analytical querying:
-  * Customer Phone (`to_phone`): masked to show only prefix and suffix (`090*****89`).
-  * Customer Name (`to_name`): truncated to initial character (`N***`).
-* **Right to be Forgotten Execution:** Valid subject deletion requests trigger automated updates setting PII fields to `'REDACTED'` across both DynamoDB serving tables and `silver.orders` Iceberg datasets. S3 Raw files automatically expire after 30 days via lifecycle rules.
-
----
-
-## 8. Quality Assurance & Chaos Testing Matrix
-
-The implementation is backed by a fully offline automated test suite comprising **69 test cases** (`python run_tests.py`), verifying 100% of business logic branches.
-
-Resilience is validated through 6 Chaos Test scenarios executed in LocalStack and Docker Trino Iceberg environments:
-* **TC-01:** Absolute event ordering preservation through SQS FIFO message grouping.
-* **TC-02:** Multi-attempt delivery retry sequencing (`delivering(1)` -> `delivery_fail` -> `delivering(2)` -> `delivered`).
-* **TC-03:** Out-of-order stale event rejection (`delivered` at 11:00 remains uncorrupted when legacy `delivering(1)` arrives at 11:05).
-* **TC-04:** Idempotent event logging on identical replay batches without duplicate row growth.
-* **TC-05:** Automated historical `log` array unnesting into discrete audit event rows.
-* **TC-06:** SQL syntax parity and ACID transaction execution across Trino and AWS Athena v3.
-
----
-
-## 9. Budget and FinOps Estimation
-
-Monthly AWS infrastructure cost projection for a workload scale of 30,000 orders/day:
-
-| AWS Service | Configuration & Projected Workload | Estimated Cost / Month |
-|---|---|---|
-| **Amazon API Gateway + AWS Lambda** | Receiver (~100,000 requests/month) + Processor + Reconciliation | ~$1.20 |
-| **Amazon SQS FIFO** | Buffered queue enforcing strict per-order sequence | ~$0.40 |
-| **Amazon S3** | 10 GB Raw (lifecycle-managed) + 20 GB Silver/Gold Iceberg | ~$1.20 |
-| **Amazon DynamoDB** | On-demand pricing (~1M writes + 2M reads/month) | ~$2.50 |
-| **Amazon Athena v3 Serverless** | `MERGE INTO` executed 24x daily x ~50 MB scanned + BI queries | ~$1.50 |
-| **Amazon QuickSight** | 1 Author License + analytical Reader sessions | ~$29.00 |
-| **AWS KMS, CloudWatch, Secrets Manager** | KMS key management, 14-day log retention, Budget alerts | ~$4.50 |
-| **Total** | **Complete End-to-End Lakehouse Platform with BI Dashboards** | **~$40.30 / month** |
-
-This operational expenditure sits comfortably within the **$200 AWS Credit** sponsorship for the 3-month internship period.
-
----
-
-## 10. Risk Assessment and Mitigation Strategies
-
-| Technical Risk | Severity | Potential Impact | Mitigation Strategy |
-|---|---|---|---|
-| Carrier-to-cloud webhook connection failure | Medium | Event delivery stalls; order tracking temporarily halts | Daily 03:00 reconciliation job automatically scans open orders and catches up missing events; `log` array restores complete audit history |
-| Iceberg concurrent commit conflicts (OCC) | Low | Merge job fails due to concurrent data optimization | AWS Step Functions coordinates sequential execution; `OPTIMIZE` and `VACUUM` tasks scheduled at 02:00, separate from hourly merges |
-| Upstream carrier introduces unmapped status codes | Medium | Pipeline encounters unrecognized state codes | `unknown_state` policy safely flags unmapped statuses and routes to exception monitoring table without breaking pipeline flow |
-| Runaway scan costs from ad-hoc queries | Low | Unexpected billing spikes exceeding credit grant | AWS Budget Alerts trigger notifications at 80% threshold; Athena query controls enforce `bytes_scanned_cutoff_per_query = 10 GB` |
-
----
-
-## 11. Implementation Roadmap (4 Weeks)
-
-* **Week 1 - Local Emulation Harness & Operational Fast-Path:**  
-  Deploy Docker Compose harness (Trino, Iceberg REST, MinIO, LocalStack). Implement hierarchical state machine in `OrderWriter`. Configure API Gateway Webhook Receiver attached to SQS FIFO.
-* **Week 2 - Iceberg Lakehouse & Athena Serverless Integration:**  
-  Declare `orders` and `order_events` Iceberg table definitions in AWS Glue Data Catalog via AWS CDK. Test idempotent `MERGE INTO` operations.
-* **Week 3 - Data Governance & Chaos Verification:**  
-  Provision AWS KMS CMK encryption, establish dynamic PII masking views, and validate Right to be Forgotten redaction workflows. Complete all 6 Chaos Test scenarios (TC-01 through TC-06).
-* **Week 4 - Staging Cloud Deployment & BI Visualizations:**  
-  Synthesize and deploy AWS CDK stacks to AWS Staging environment. Connect Amazon QuickSight and construct operational dashboards tracking 4 core logistics KPIs. Deliver technical documentation and operational runbooks.
+- [GitHub Repository: GHN Logistics Analytics Platform](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
+- [Amazon Athena Iceberg Tables Guide](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)
+- [AWS CDK Python Reference](https://docs.aws.amazon.com/cdk/api/v2/python/)
