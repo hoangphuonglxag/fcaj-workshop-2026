@@ -64,8 +64,8 @@ Three domain characteristics drive the platform architecture:
 ![GHN Logistics Analytics Platform — AWS Architecture](/images/5-Workshop/aws-architecture.png)
 *Figure 1: End-to-End Serverless Dual-Path Architecture — GHN Logistics Analytics Platform on AWS (`ap-southeast-1`) — [Download draw.io XML](/files/aws-architecture.drawio.xml)*
 
-![Module 03 Apache Iceberg Medallion Lakehouse Architecture](/images/2-Proposal/ghn_lakehouse_medallion.svg)
-*Figure 2: Detailed Module 03 Architecture — Apache Iceberg Medallion Lakehouse (Member 3 Ownership)*
+![Apache Iceberg Medallion Lakehouse Architecture](/images/2-Proposal/ghn_lakehouse_medallion.svg)
+*Figure 2: Detailed Apache Iceberg Medallion Lakehouse Architecture*
 
 ### Data Layers & Single Source of Truth
 
@@ -80,17 +80,17 @@ Three domain characteristics drive the platform architecture:
 
 ---
 
-## 5. Core Design: Two-Level State Machine & Lakehouse (Member 3 Ownership)
+## 5. Core Design: Real-Time Serving & Two-Level State Machine (Member 2 Ownership)
 
-The deterministic priority rule preventing clock-skew and out-of-order corruption is enforced identically across DynamoDB (`ddb_writer.py`) and Apache Iceberg (`sql/03_merge_orders.sql`):
+The deterministic priority rule preventing clock-skew and out-of-order corruption is engineered in **Member 2** on DynamoDB (`transformer.py`, `ddb_writer.py`) and enforced identically across Apache Iceberg (`sql/03_merge_orders.sql`):
 
 ```text
 is_terminal DESC > delivery_attempt DESC > phase_rank DESC > updated_at DESC
 ```
 
-1. **Terminal Immunity:** The 7 terminal states (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) cannot be overwritten by stale events.
+1. **Terminal Immunity:** The 7 terminal states (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) are protected via DynamoDB `ConditionExpression` (`is_terminal = true`) and cannot be overwritten by stale events.
 2. **Delivery Attempt Tracking:** Computed from the `log` history array (`1 + prior delivery_fail count`). Since `delivery_fail` is non-terminal, retry attempts (`attempt = 2`) validly supersede failed attempts (`attempt = 1`).
-3. **OCC-Safe Maintenance Scheduling:** Hourly `MERGE` jobs and daily `02:00 AM ICT` `OPTIMIZE BIN_PACK` + `VACUUM` jobs are orchestrated in non-overlapping Step Functions windows to avoid Iceberg commit conflicts.
+3. **Idempotent Serving (`< 15 ms`) & Bronze Handoff:** Duplicate or stale events return `DUPLICATE` (no-op) cleanly without polluting SQS DLQ, while normalized records are written to Bronze Parquet for Lakehouse curation.
 
 ---
 

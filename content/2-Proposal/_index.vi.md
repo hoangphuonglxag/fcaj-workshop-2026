@@ -64,8 +64,8 @@ Ba đặc điểm của dữ liệu vận đơn GHN quyết định toàn bộ k
 ![Kiến trúc Tổng thể GHN Logistics Analytics Platform trên AWS](/images/5-Workshop/aws-architecture.png)
 *Hình 1: Kiến trúc Tổng thể Serverless Dual-Path — GHN Logistics Analytics Platform trên AWS (`ap-southeast-1`) — [Tải file sơ đồ draw.io (.xml)](/files/aws-architecture.drawio.xml)*
 
-![Kiến trúc Chi tiết Module 03 – Apache Iceberg Medallion Lakehouse](/images/2-Proposal/ghn_lakehouse_medallion.svg)
-*Hình 2: Kiến trúc Chi tiết Module 03 – Medallion Data Lakehouse trên Apache Iceberg (Member 3 phụ trách)*
+![Kiến trúc Chi tiết Medallion Data Lakehouse trên Apache Iceberg](/images/2-Proposal/ghn_lakehouse_medallion.svg)
+*Hình 2: Kiến trúc Chi tiết Medallion Data Lakehouse trên Apache Iceberg*
 
 ### Tầng dữ liệu & Nguồn sự thật (Single Source of Truth)
 
@@ -80,17 +80,17 @@ Ba đặc điểm của dữ liệu vận đơn GHN quyết định toàn bộ k
 
 ---
 
-## 5. Thiết Kế Cốt Lõi: Two-Level State Machine & Lakehouse (Phần Phụ Trách Member 3)
+## 5. Thiết Kế Cốt Lõi: Real-Time Serving & Two-Level State Machine (Phần Phụ Trách Member 2)
 
-Thứ tự ưu tiên chống lệch đồng hồ (clock skew) và chống event cũ ghi đè được áp dụng đồng nhất trên cả DynamoDB (`ddb_writer.py`) và Apache Iceberg (`sql/03_merge_orders.sql`):
+Thứ tự ưu tiên chống lệch đồng hồ (clock skew) và chống event cũ ghi đè được thiết kế trong module **Member 2** trên DynamoDB (`transformer.py`, `ddb_writer.py`) và đồng bộ nhất quán sang tầng Apache Iceberg (`sql/03_merge_orders.sql`):
 
 ```text
 is_terminal DESC > delivery_attempt DESC > phase_rank DESC > updated_at DESC
 ```
 
-1. **Trạng thái kết thúc là bất biến:** 7 trạng thái terminal (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) không bị ghi đè bởi sự kiện cũ đến muộn.
-2. **Đếm số lượt giao (`delivery_attempt`):** Tính từ mảng `log` lịch sử (`1 + số lần delivery_fail trước đó`). Nhờ `delivery_fail` không phải terminal state, lần giao lại (`attempt = 2`) ghi đè hợp lệ lên lần giao lỗi (`attempt = 1`).
-3. **Bảo trì Lakehouse tách khung giờ (chống lỗi Iceberg OCC):** Step Functions chạy `MERGE` mỗi giờ, còn `OPTIMIZE REWRITE DATA USING BIN_PACK` và `VACUUM` chạy tách biệt lúc `02:00 AM ICT` hàng ngày.
+1. **Trạng thái kết thúc là bất biến (Terminal Immunity):** 7 trạng thái terminal (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) được bảo vệ bằng DynamoDB `ConditionExpression` (`is_terminal = true`), không bao giờ bị ghi đè bởi sự kiện cũ đến muộn.
+2. **Đếm số lượt giao (`delivery_attempt`):** Tính trực tiếp từ mảng `log` lịch sử (`1 + số lần delivery_fail trước đó`). Nhờ `delivery_fail` không phải terminal state, lần giao lại (`attempt = 2`) ghi đè hợp lệ lên lần giao lỗi (`attempt = 1`).
+3. **Idempotent Serving (`< 15 ms`) & Bronze Handoff:** Các bản ghi trùng lặp hoặc đến muộn trả về `DUPLICATE` (no-op) an toàn, không đẩy rác vào SQS DLQ; đồng thời chuẩn hóa schema và xuất dữ liệu sang tầng Bronze Parquet bàn giao cho Lakehouse.
 
 ---
 
